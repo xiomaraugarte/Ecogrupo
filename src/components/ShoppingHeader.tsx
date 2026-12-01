@@ -1,3 +1,4 @@
+import { colors } from '@/constants/colors';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import {
@@ -51,7 +52,7 @@ export default function ShoppingHeader() {
           <MaterialIcons
             name="shopping-cart"
             size={33}
-            color="#FFFFFF"
+            color={colors.buttonPrimaryText}
           />
         </Pressable>
       </View>
@@ -88,7 +89,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#6A9E32',
+    backgroundColor: colors.buttonPrimary,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 5,

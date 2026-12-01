@@ -1,5 +1,5 @@
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
-import { colors } from "../constants/colors";
+import { StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { theme } from '../constants/theme';
 
 type ButtonsecProps = {
   onPress: () => void;
@@ -11,21 +11,29 @@ export default function Buttonsec({ onPress }: ButtonsecProps) {
       style={styles.button}
       activeOpacity={0.7}
       onPress={onPress}
+      accessibilityRole="button"
     >
-      <Text style={styles.buttonText}>Iniciar Sesión</Text>
+      <Text style={styles.buttonText}>Iniciar sesión</Text>
     </TouchableOpacity>
   );
 }
+
 const styles = StyleSheet.create({
   button: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     gap: 8,
-    borderColor: colors.primarySoft,
-    borderWidth: 4,
-    borderRadius: 16,
-    paddingVertical: 12,
+    backgroundColor: theme.colors.buttonSecondary,
+    minHeight: theme.button.minHeight,
+    borderRadius: theme.button.borderRadius,
+    paddingVertical: theme.button.paddingVertical,
+    paddingHorizontal: theme.button.paddingHorizontal,
   },
-  buttonText: { fontSize: 16, fontWeight: "bold", color: colors.text },
+
+  buttonText: {
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
+    color: theme.colors.buttonSecondaryText,
+  },
 });

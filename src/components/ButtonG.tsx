@@ -1,5 +1,5 @@
 import { Image, StyleSheet, Text, TouchableOpacity } from 'react-native';
-import { colors } from '../constants/colors';
+import { theme } from '../constants/theme';
 
 interface ButtonGProps {
     onPress?: () => void;
@@ -7,16 +7,18 @@ interface ButtonGProps {
 
 export default function ButtonG({ onPress }: ButtonGProps) {
     return (
-        <TouchableOpacity 
-            style={styles.button} 
+        <TouchableOpacity
+            style={styles.button}
             activeOpacity={0.7}
             onPress={onPress}
+            accessibilityRole="button"
         >
-            <Image 
-                source={require('../../assets/images/Google.jpg')} 
+            <Image
+                source={require('../../assets/images/Google.jpg')}
                 style={styles.img}
                 resizeMode="contain"
             />
+
             <Text style={styles.buttonText}>Google</Text>
         </TouchableOpacity>
     );
@@ -28,11 +30,23 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         gap: 8,
-        borderColor: colors.border,
-        borderWidth: 4,
-        borderRadius: 16,
-        paddingVertical: 12,
+        backgroundColor: theme.colors.white,
+        borderColor: theme.colors.textMuted,
+        borderWidth: 1,
+        minHeight: theme.button.minHeight,
+        borderRadius: theme.button.borderRadius,
+        paddingVertical: theme.button.paddingVertical,
+        paddingHorizontal: theme.button.paddingHorizontal,
     },
-    buttonText: { fontSize: 16, fontWeight: 'bold', color: colors.text },
-    img: { width: 24, height: 24 },
+
+    buttonText: {
+        fontSize: theme.button.fontSize,
+        fontWeight: theme.button.fontWeight,
+        color: theme.colors.text,
+    },
+
+    img: {
+        width: 24,
+        height: 24,
+    },
 });

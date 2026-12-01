@@ -122,16 +122,16 @@ const styles = StyleSheet.create({
     color: theme.colors.text,
   },
   button: {
-    height: 48,
-    borderRadius: theme.radius.sm,
-    backgroundColor: theme.colors.primary,
+    borderRadius: theme.button.borderRadius,
+    backgroundColor: theme.colors.buttonPrimary,
     alignItems: "center",
     justifyContent: "center",
     marginTop: theme.spacing.xs,
+    minHeight: theme.button.minHeight,
   },
   buttonText: {
-    color: theme.colors.white,
-    fontSize: theme.text.body,
-    fontWeight: "700",
+    color: theme.colors.buttonPrimaryText,
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
   },
 });

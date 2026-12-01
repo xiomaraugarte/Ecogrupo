@@ -1,4 +1,5 @@
 import { colors } from '@/constants/colors';
+import { theme } from '@/constants/theme';
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -37,14 +38,15 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   mapButton: {
-    backgroundColor: colors.primary,
+    backgroundColor: theme.colors.buttonPrimary,
     paddingVertical: 12,
     paddingHorizontal: 36,
-    borderRadius: 20,
+    borderRadius: theme.button.borderRadius,
+    minHeight: theme.button.minHeight,
   },
   mapButtonText: {
-    color: colors.white,
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: theme.colors.buttonPrimaryText,
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
   },
 });

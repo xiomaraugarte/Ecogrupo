@@ -1,4 +1,5 @@
 import { colors } from "@/constants/colors";
+import { theme } from '@/constants/theme';
 import { MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import {
@@ -127,18 +128,18 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   acceptButton: {
-    backgroundColor: colors.recyclingButton,
-    borderRadius: 17,
-    height: 60,
+    backgroundColor: theme.colors.buttonPrimary,
+    borderRadius: theme.button.borderRadius,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 34,
     alignSelf: "center",
     width: "55%",
+    minHeight: theme.button.minHeight,
   },
   acceptText: {
-    fontSize: 21,
-    fontWeight: "600",
-    color: colors.white,
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
+    color: theme.colors.buttonPrimaryText,
   },
 });

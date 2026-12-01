@@ -1,6 +1,7 @@
 import { colors } from './colors';
+
 export const theme = {
-    colors,
+  colors,
 
   spacing: {
     xs: 4,
@@ -36,4 +37,12 @@ export const theme = {
     xl: 38,
   },
 
+  button: {
+    minHeight: 48,
+    borderRadius: 14,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    fontSize: 16,
+    fontWeight: '600' as const,
+  },
 };
