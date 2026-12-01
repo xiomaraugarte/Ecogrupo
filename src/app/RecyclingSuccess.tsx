@@ -1,18 +1,19 @@
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { Image, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { useRouter } from 'expo-router';
-import { useEffect } from 'react';
-import {
-    Image,
-    StyleSheet,
-    Text,
-    View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Lemon_400Regular } from "@expo-google-fonts/lemon";
+import { useFonts } from "expo-font";
 
-import { colors } from '@/constants/colors';
+import { colors } from "@/constants/colors";
 
 export default function RecyclingSuccess() {
   const router = useRouter();
+
+  const [fontsLoaded] = useFonts({
+    Lemon: Lemon_400Regular,
+  });
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -22,23 +23,23 @@ export default function RecyclingSuccess() {
     return () => clearTimeout(timer);
   }, [router]);
 
+  if (!fontsLoaded) {
+    return null;
+  }
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.illustrationContainer}>
+      <View style={styles.content}>
         <Image
-          source={require('../../assets/images/exito.png')}
+          source={require("../../assets/images/exito.png")}
           style={styles.illustration}
           resizeMode="contain"
         />
+
+        <Text style={styles.title}>¡Reciclaje{" \n"}completado!</Text>
+
+        <Text style={styles.points}>¡Ganó 25 puntos!</Text>
       </View>
-
-      <Text style={styles.title}>
-        ¡Reciclaje{'\n'}completado!
-      </Text>
-
-      <Text style={styles.points}>
-        ¡Ganó 25 puntos!
-      </Text>
     </SafeAreaView>
   );
 }
@@ -47,32 +48,34 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
+  },
+
+  content: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: 24,
   },
-  illustrationContainer: {
-    width: '100%',
-    alignItems: 'center',
-    marginBottom: 36,
-  },
+
   illustration: {
-    width: '100%',
-    maxWidth: 310,
-    aspectRatio: 1,
+    width: 200,
+    height: 200,
+    marginBottom: 20,
   },
+
   title: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: colors.text,
-    textAlign: 'center',
+    fontFamily: "Lemon",
+    fontSize: 32,
+    color: "#175B46",
+    textAlign: "center",
     lineHeight: 43,
-    marginBottom: 90,
+    marginBottom: 20,
   },
+
   points: {
-    fontSize: 30,
-    fontWeight: 'bold',
-    color: colors.text,
-    textAlign: 'center',
+    fontFamily: "Times New Roman",
+    fontSize: 25,
+    color: "#000000",
+    textAlign: "center",
   },
 });
