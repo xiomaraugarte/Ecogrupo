@@ -1,21 +1,21 @@
-import { MaterialIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import { theme } from "../constants/theme";
+import { MaterialIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { theme } from '../constants/theme';
 
 const weeks = [
-  { label: "S9", completed: true },
-  { label: "S10", completed: true },
-  { label: "S11", completed: true },
-  { label: "S12", completed: true },
-  { label: "S13", completed: false },
+  { label: 'S9', completed: true },
+  { label: 'S10', completed: true },
+  { label: 'S11', completed: true },
+  { label: 'S12', completed: true },
+  { label: 'S13', completed: false },
 ];
 
 export default function ProfileStreakCard() {
   const router = useRouter();
 
   const handleRegister = () => {
-    router.push("./StreakSuccess");
+    router.push('./StreakSuccess');
   };
 
   return (
@@ -25,7 +25,7 @@ export default function ProfileStreakCard() {
       <Text style={styles.title}>Semanas de racha</Text>
 
       <Image
-        source={require("../../assets/images/rachi.png")}
+        source={require('../../assets/images/rachi.png')}
         style={styles.character}
         resizeMode="contain"
       />
@@ -63,8 +63,9 @@ export default function ProfileStreakCard() {
         style={styles.button}
         onPress={handleRegister}
         accessibilityRole="button"
+        accessibilityLabel="Registrar reciclaje"
       >
-        <Text style={styles.buttonText}>Registrar reciclaje</Text>
+        <Text style={styles.buttonText}>Registrar</Text>
       </Pressable>
     </View>
   );
@@ -76,72 +77,87 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.lg,
     paddingTop: theme.spacing.sm,
     paddingBottom: theme.spacing.lg,
-    alignItems: "center",
-    overflow: "hidden",
+    alignItems: 'center',
+    overflow: 'hidden',
   },
+
   number: {
     fontSize: 48,
-    fontWeight: "900",
+    fontWeight: '900',
     lineHeight: 55,
     color: theme.colors.white,
   },
+
   title: {
     fontSize: theme.text.title + theme.spacing.xs,
     color: theme.colors.white,
-    textAlign: "center",
+    textAlign: 'center',
   },
+
   character: {
-    width: "80%",
+    width: '80%',
     height: 245,
     marginTop: theme.spacing.xs,
     marginBottom: theme.spacing.sm,
   },
+
   divider: {
-    width: "100%",
+    width: '100%',
     height: 1,
     backgroundColor: theme.colors.white,
   },
+
   weeks: {
-    width: "90%",
-    flexDirection: "row",
-    justifyContent: "space-between",
+    width: '90%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     marginTop: theme.spacing.sm + theme.spacing.xs,
   },
+
   week: {
-    alignItems: "center",
+    alignItems: 'center',
     gap: theme.spacing.xs,
   },
+
   weekLabel: {
     color: theme.colors.white,
     fontSize: theme.text.small,
   },
+
   weekCircle: {
     width: 50,
     height: 50,
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.streakProgress,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
+
   incompleteCircle: {
     backgroundColor: theme.colors.incomplete,
   },
+
   message: {
     color: theme.colors.white,
     fontSize: theme.text.small,
     marginTop: theme.spacing.sm,
-    textAlign: "center",
+    textAlign: 'center',
   },
+
   button: {
-    backgroundColor: theme.colors.secondaryButton,
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm + theme.spacing.xs,
-    borderRadius: theme.radius.sm,
+    backgroundColor: theme.colors.buttonSecondary,
+    minHeight: theme.button.minHeight,
+    paddingHorizontal: theme.button.paddingHorizontal,
+    paddingVertical: theme.button.paddingVertical,
+    borderRadius: theme.button.borderRadius,
     marginTop: theme.spacing.md,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
+
   buttonText: {
-    color: theme.colors.white,
-    fontSize: theme.text.body,
-    fontWeight: "700",
+    color: theme.colors.buttonSecondaryText,
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
   },
 });

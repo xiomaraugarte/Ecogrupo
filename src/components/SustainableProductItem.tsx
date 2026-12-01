@@ -1,11 +1,11 @@
-
+import { theme } from '@/constants/theme';
 import { MaterialIcons } from '@expo/vector-icons';
 import {
-    Image,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
 
 import { colors } from '@/constants/colors';
@@ -35,12 +35,12 @@ export default function SustainableProductItem({
         <Text style={styles.price}>{product.priceLabel}</Text>
 
         <Pressable style={styles.moreButton} onPress={onViewMore}>
-          <Text style={styles.moreText}>Ver más</Text>
+          <Text style={styles.moreText}>Detalles</Text>
 
           <MaterialIcons
             name="keyboard-arrow-down"
             size={22}
-            color={colors.text}
+            color={theme.colors.buttonSecondaryText}
           />
         </Pressable>
       </View>
@@ -107,20 +107,21 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   moreButton: {
-    height: 45,
     borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 14,
+    borderColor: theme.colors.buttonPrimary,
+    borderRadius: theme.button.borderRadius,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 7,
     marginTop: 15,
+    backgroundColor: theme.colors.buttonSecondary,
+    minHeight: theme.button.minHeight,
   },
   moreText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: colors.text,
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
+    color: theme.colors.buttonSecondaryText,
   },
   quantityContainer: {
     width: 82,

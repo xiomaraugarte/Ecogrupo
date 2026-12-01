@@ -1,4 +1,3 @@
-
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -10,6 +9,8 @@ import {
 } from 'react-native';
 
 import { colors } from '@/constants/colors';
+import { theme } from '@/constants/theme';
+
 import RecyclingCodeModal from './RecyclingCodeModal';
 import RecyclingPointsModal from './RecyclingPointsModal';
 
@@ -50,6 +51,8 @@ export default function HomeRecyclingCard() {
           <Pressable
             style={styles.button}
             onPress={() => setCodeModalVisible(true)}
+            accessibilityRole="button"
+            accessibilityLabel="Registrar reciclaje"
           >
             <Text style={styles.buttonText}>
               Registrar
@@ -59,10 +62,11 @@ export default function HomeRecyclingCard() {
           <Pressable
             style={styles.button}
             onPress={() => setPointsModalVisible(true)}
+            accessibilityRole="button"
+            accessibilityLabel="Consultar cuántos puntos puedo ganar"
           >
             <Text style={styles.buttonText}>
-              ¿Cuántos puntos
-              {'\n'}puedo ganar?
+              Ver puntos
             </Text>
           </Pressable>
         </View>
@@ -118,19 +122,19 @@ const styles = StyleSheet.create({
 
   button: {
     flex: 1,
-    minHeight: 48,
-    backgroundColor: colors.recyclingButton,
-    borderRadius: 16,
-    paddingHorizontal: 6,
-    paddingVertical: 8,
+    minHeight: theme.button.minHeight,
+    backgroundColor: colors.buttonSecondary,
+    borderRadius: theme.button.borderRadius,
+    paddingHorizontal: 8,
+    paddingVertical: theme.button.paddingVertical,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   buttonText: {
-    color: colors.white,
+    color: colors.buttonSecondaryText,
     textAlign: 'center',
-    fontSize: 15,
-    fontWeight: 'bold',
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
   },
 });

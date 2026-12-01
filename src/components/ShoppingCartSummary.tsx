@@ -1,3 +1,4 @@
+import { theme } from '@/constants/theme';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -75,14 +76,15 @@ const styles = StyleSheet.create({
   button: {
     flex: 1.5,
     height: 56,
-    borderRadius: 18,
-    backgroundColor: '#155941',
+    borderRadius: theme.button.borderRadius,
+    backgroundColor: theme.colors.buttonPrimary,
     alignItems: 'center',
     justifyContent: 'center',
+    minHeight: theme.button.minHeight,
   },
   buttonText: {
-    color: '#FFFFFF',
-    fontSize: 21,
-    fontWeight: '600',
+    color: theme.colors.buttonPrimaryText,
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
   },
 });

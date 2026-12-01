@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '@/constants/colors';
+import { theme } from '@/constants/theme';
 
 export default function HomeRankingCard() {
   const router = useRouter();
@@ -26,6 +27,7 @@ export default function HomeRankingCard() {
 
           <Pressable
             style={styles.button}
+            accessibilityRole="button"
             onPress={() =>
               router.navigate({
                 pathname: '/(tabs)/profile',
@@ -95,16 +97,20 @@ const styles = StyleSheet.create({
 
   button: {
     alignSelf: 'center',
-    backgroundColor: colors.rankingText,
-    borderRadius: 16,
-    paddingVertical: 12,
-    paddingHorizontal: 20,
+    minHeight: theme.button.minHeight,
+    backgroundColor: colors.buttonPrimary,
+    borderRadius: theme.button.borderRadius,
+    paddingVertical: theme.button.paddingVertical,
+    paddingHorizontal: theme.button.paddingHorizontal,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginTop: 4,
   },
 
   buttonText: {
-    color: colors.white,
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: colors.buttonPrimaryText,
+    fontSize: theme.button.fontSize,
+    fontWeight: theme.button.fontWeight,
+    textAlign: 'center',
   },
 });

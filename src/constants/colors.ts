@@ -35,4 +35,10 @@ export const colors = {
   rankingTrophy: "#FFB52E",
   rankingProgressBackground: "#438400",
   rankingProgress: "#14523D",
+
+  // Standard button colors
+  buttonPrimary: "#155941",
+  buttonSecondary: "#DCEAB9",
+  buttonPrimaryText: "#FFFFFF",
+  buttonSecondaryText: "#155941",
 };
