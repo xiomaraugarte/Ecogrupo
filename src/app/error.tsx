@@ -1,48 +1,69 @@
-import { colors } from '@/constants/colors';
-import { MaterialIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { colors } from "@/constants/colors";
+import { Lemon_400Regular, useFonts } from "@expo-google-fonts/lemon";
+import { MaterialIcons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function Error() {
-    const router = useRouter();
+  const router = useRouter();
 
-    useEffect(() => {
+  const [fontsLoaded] = useFonts({
+    Lemon: Lemon_400Regular,
+  });
 
-        const timer = setTimeout(() => {
-            router.replace('/Home');
-        }, 3000);
+  useEffect(() => {
+    if (!fontsLoaded) return;
 
-        return () => clearTimeout(timer);
-    }, []);
+    const timer = setTimeout(() => {
+      router.replace("/Home");
+    }, 3000);
 
-    return (
-        <View style={styles.container}>
-            <MaterialIcons name="error-outline" size={72} color={colors.danger} style={styles.icon} />
+    return () => clearTimeout(timer);
+  }, [fontsLoaded]);
 
-            <Text style={styles.Title}>Error!</Text>
+  if (!fontsLoaded) {
+    return null;
+  }
 
-            <Text style={styles.Title}>Vuelva a intentarlo</Text>
-        </View>
-    );
+  return (
+    <View style={styles.container}>
+      <MaterialIcons
+        name="error-outline"
+        size={72}
+        color={colors.danger}
+        style={styles.icon}
+      />
+
+      <Text style={styles.Title}>Error!</Text>
+
+      <Text style={styles.points}>Vuelva a intentarlo</Text>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: colors.background,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 24,
-    },
-    icon: {
-        marginBottom: 16,
-    },
-    Title: {
-        fontFamily: 'Lemon',
-        textAlign: 'center',
-        fontSize: 32,
-        color: colors.danger,
-        marginBottom: 8,
-    },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 24,
+  },
+  icon: {
+    marginBottom: 16,
+  },
+  Title: {
+    fontFamily: "Lemon",
+    textAlign: "center",
+    fontSize: 32,
+    color: colors.danger,
+    marginBottom: 8,
+  },
+  points: {
+    fontFamily: "Times New Roman",
+    fontSize: 25,
+    color: "#000000",
+    textAlign: "center",
+  },
 });

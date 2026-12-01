@@ -7,11 +7,11 @@ import { colors } from "@/constants/colors";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-    Alert,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StyleSheet,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
 } from "react-native";
 
 export default function Register() {
@@ -21,15 +21,36 @@ export default function Register() {
   const [contrasenia, setContrasenia] = useState("");
 
   const registrarUsuario = () => {
+    // Validar que los campos no estén vacíos
     if (!name.trim() || !correo.trim() || !contrasenia.trim()) {
       Alert.alert(
         "Campos incompletos",
         "Por favor, completa tu nombre, correo y contraseña.",
-        [{ text: "Entendido" }],
       );
       return;
     }
 
+    // Validar que el nombre tenga mínimo 3 letras
+    const nombreValido = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]{3,}$/.test(name.trim());
+
+    if (!nombreValido) {
+      Alert.alert(
+        "Nombre inválido",
+        "El nombre debe tener como mínimo 3 letras.",
+      );
+      return;
+    }
+
+    // Validar que la contraseña tenga mínimo 8 caracteres
+    if (contrasenia.length < 8) {
+      Alert.alert(
+        "Contraseña inválida",
+        "La contraseña debe tener como mínimo 8 caracteres.",
+      );
+      return;
+    }
+
+    // Si todas las validaciones son correctas
     Alert.alert(
       "¡Registro exitoso!",
       "Bienvenido a EcoGrupo. Tu cuenta ha sido creada.",
@@ -54,6 +75,7 @@ export default function Register() {
 
         <meta name="robots" content="index, follow" />
       </Head>
+
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -63,6 +85,7 @@ export default function Register() {
           keyboardShouldPersistTaps="handled"
         >
           <Header />
+
           <RegisterForm
             nombre={name}
             setNombre={setName}
@@ -73,6 +96,7 @@ export default function Register() {
             contrasena={contrasenia}
             setContrasena={setContrasenia}
           />
+
           <Buttonprin onPress={registrarUsuario} />
         </ScrollView>
       </KeyboardAvoidingView>
