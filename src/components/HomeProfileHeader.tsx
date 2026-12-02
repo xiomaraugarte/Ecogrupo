@@ -1,16 +1,19 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '@/constants/colors';
+import { useProfile } from '@/context/ProfileContext';
 
 export default function HomeProfileHeader() {
+  const { profile, avatar } = useProfile();
+
   return (
     <View style={styles.container}>
       <Text style={styles.greeting}>
-        ¡Hola, Xiomaro!
+        ¡Hola, {profile.firstName}!
       </Text>
 
       <Image
-        source={require('../../assets/images/foto_Xiomaro.png')}
+        source={avatar}
         style={styles.avatar}
         resizeMode="cover"
       />
