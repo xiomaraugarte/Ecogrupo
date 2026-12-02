@@ -3,6 +3,35 @@
 Registro de las actualizaciones y mejoras realizadas
 en la aplicación Ecogrupo.
 
+## [1.3.0] — MINOR
+
+### Nuevas funcionalidades
+
+- Implementación de la edición del perfil de usuario.
+- Modificación del nombre y apellido.
+- Selección de fotografía desde la galería.
+- Almacenamiento local de los datos del perfil.
+- Actualización automática del nombre y fotografía
+  en Home y Profile.
+- Actualización de la fotografía en el ranking.
+
+### Correcciones
+
+- Corrección del botón Registrar en ProfileStreakCard.
+- Recuperación del modal de registro de reciclaje
+  y su pantalla de éxito desde el perfil.
+
+### Justificación
+
+Se incrementó la versión MINOR debido a la
+incorporación de una nueva funcionalidad que permite
+personalizar el perfil del usuario, manteniendo
+la compatibilidad con las funcionalidades existentes.
+
+### Build
+
+Pendiente de publicación y validación.
+
 ## [1.2.1] — PATCH
 
 ### Correcciones y mejoras

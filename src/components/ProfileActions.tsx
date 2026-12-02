@@ -1,27 +1,43 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { useProfile } from '@/context/ProfileContext';
 import { theme } from '../constants/theme';
+import EditProfileModal from './EditProfileModal';
 
 export default function ProfileActions() {
-  return (
-    <View style={styles.container}>
-      <Pressable
-        style={[styles.button, styles.primaryButton]}
-        accessibilityRole="button"
-      >
-        <Text style={[styles.buttonText, styles.primaryText]}>
-          Editar perfil
-        </Text>
-      </Pressable>
+  const [editVisible, setEditVisible] = useState(false);
+  const { isLoaded } = useProfile();
 
-      <Pressable
-        style={[styles.button, styles.secondaryButton]}
-        accessibilityRole="button"
-      >
-        <Text style={[styles.buttonText, styles.secondaryText]}>
-          Añadir amigos
-        </Text>
-      </Pressable>
-    </View>
+  return (
+    <>
+      <View style={styles.container}>
+        <Pressable
+          style={[styles.button, styles.primaryButton]}
+          onPress={() => setEditVisible(true)}
+          disabled={!isLoaded}
+          accessibilityRole="button"
+        >
+          <Text style={[styles.buttonText, styles.primaryText]}>
+            Editar perfil
+          </Text>
+        </Pressable>
+
+        <Pressable
+          style={[styles.button, styles.secondaryButton]}
+          accessibilityRole="button"
+        >
+          <Text style={[styles.buttonText, styles.secondaryText]}>
+            Añadir amigos
+          </Text>
+        </Pressable>
+      </View>
+
+      <EditProfileModal
+        visible={editVisible}
+        onClose={() => setEditVisible(false)}
+      />
+    </>
   );
 }
 
