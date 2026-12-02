@@ -22,7 +22,7 @@ las funcionalidades existentes de la aplicación.
 
 ### Build
 
-Pendiente de publicación.
+https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/703eaae2-44a2-4154-8638-a949f0984f22
 
 ## [1.2.0] — MINOR
 
