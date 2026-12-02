@@ -30,7 +30,7 @@ la compatibilidad con las funcionalidades existentes.
 
 ### Build
 
-Pendiente de publicación y validación.
+https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/1d91f08e-acee-4d2c-a4dd-ed154ce7dbf4
 
 ## [1.2.1] — PATCH
 
