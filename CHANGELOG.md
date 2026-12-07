@@ -3,6 +3,48 @@
 Registro de las actualizaciones y mejoras realizadas
 en la aplicación Ecogrupo.
 
+## [1.5.0] — MINOR
+
+### Nuevas funcionalidades
+
+- Implementación de un onboarding de tres pantallas para orientar a los nuevos usuarios.
+- Explicación del proceso de reciclaje, registro de códigos, acumulación y canje de puntos.
+- Incorporación de botones de navegación entre las pantallas.
+- Incorporación de la opción de saltar el onboarding en cualquier momento.
+- Almacenamiento local del estado del onboarding mediante AsyncStorage, permitiendo que se muestre únicamente durante la primera apertura de la aplicación.
+
+### Correcciones y mejoras
+
+- Adaptación del onboarding al sistema de modo claro y oscuro mediante `useAppTheme`.
+- Unificación de los colores de los botones con el sistema de diseño existente.
+- Integración del onboarding con la pantalla de inicio de sesión.
+- Actualización de dependencias compatibles con el SDK de Expo.
+- Conservación de las funcionalidades existentes.
+
+### Pruebas realizadas
+
+- Verificación de TypeScript sin errores.
+- Comprobación de compatibilidad de las dependencias.
+- Pruebas de navegación entre las tres pantallas.
+- Verificación del funcionamiento del botón Saltar.
+- Comprobación del almacenamiento local del estado del onboarding.
+- Verificación de que el onboarding no vuelve a mostrarse después de completarlo o saltarlo.
+- Pruebas visuales en modo claro y oscuro en Android.
+- Verificación del cambio automático de tema.
+- Comprobación del funcionamiento de las funcionalidades anteriores.
+
+### Issue
+
+[#68 — Onboarding](https://github.com/xiomaraugarte/Ecogrupo/issues/68)
+
+### Justificación
+
+Se incrementó la versión MINOR debido a la incorporación de una nueva funcionalidad que permite orientar al usuario durante su primera interacción con Ecogrupo, facilitando la comprensión del proceso de reciclaje y del sistema de puntos, sin afectar la compatibilidad con las funcionalidades existentes.
+
+### Build
+
+Pendiente de generación.
+
 ## [1.4.0] — MINOR
 
 ### Nuevas funcionalidades
