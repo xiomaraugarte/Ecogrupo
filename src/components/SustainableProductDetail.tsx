@@ -1,4 +1,3 @@
-
 import { MaterialIcons } from '@expo/vector-icons';
 import {
     Image,
@@ -9,7 +8,8 @@ import {
     View,
 } from 'react-native';
 
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import type { SustainableProduct } from '@/data/sustainableProducts';
 
 type Props = {
@@ -21,6 +21,8 @@ export default function SustainableProductDetail({
   product,
   onClose,
 }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   return (
     <View style={styles.container}>
       <Pressable
@@ -59,7 +61,7 @@ export default function SustainableProductDetail({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.detailBackground,

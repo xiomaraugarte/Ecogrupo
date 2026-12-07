@@ -6,9 +6,12 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Lemon_400Regular } from "@expo-google-fonts/lemon";
 import { useFonts } from "expo-font";
 
-import { colors } from "@/constants/colors";
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 export default function RecyclingSuccess() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const router = useRouter();
 
   const [fontsLoaded] = useFonts({
@@ -44,7 +47,7 @@ export default function RecyclingSuccess() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
@@ -66,7 +69,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: "Lemon",
     fontSize: 32,
-    color: "#175B46",
+    color: colors.successText,
     textAlign: "center",
     lineHeight: 43,
     marginBottom: 20,
@@ -75,7 +78,7 @@ const styles = StyleSheet.create({
   points: {
     fontFamily: "Times New Roman",
     fontSize: 25,
-    color: "#000000",
+    color: colors.strongText,
     textAlign: "center",
   },
 });

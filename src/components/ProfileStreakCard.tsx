@@ -3,7 +3,8 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { theme } from '../constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import RecyclingCodeModal from './RecyclingCodeModal';
 
 const weeks = [
@@ -15,6 +16,8 @@ const weeks = [
 ];
 
 export default function ProfileStreakCard() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
   const router = useRouter();
 
   const [codeModalVisible, setCodeModalVisible] = useState(false);
@@ -89,9 +92,9 @@ export default function ProfileStreakCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   card: {
-    backgroundColor: theme.colors.streak,
+    backgroundColor: theme.colors.streakCardBackground,
     borderRadius: theme.radius.lg,
     paddingTop: theme.spacing.sm,
     paddingBottom: theme.spacing.lg,

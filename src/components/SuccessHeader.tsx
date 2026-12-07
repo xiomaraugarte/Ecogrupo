@@ -1,9 +1,12 @@
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function SuccessHeader() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const router = useRouter();
 
   return (
@@ -30,7 +33,7 @@ export default function SuccessHeader() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     alignItems: 'center',
     paddingTop: 10,
@@ -55,7 +58,7 @@ const styles = StyleSheet.create({
   thanksTitle: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: colors.black,
+    color: colors.strongText,
     textAlign: 'center',
     lineHeight: 32,
   },

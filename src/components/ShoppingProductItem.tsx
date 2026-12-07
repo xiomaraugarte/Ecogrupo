@@ -1,4 +1,5 @@
-
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { useShopping } from '@/context/ShoppingContext';
@@ -10,6 +11,8 @@ interface Props {
 }
 
 export default function ShoppingProductItem({ product }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const { quantities, increase, decrease } = useShopping();
 
   return (
@@ -47,7 +50,7 @@ export default function ShoppingProductItem({ product }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   info: {
     flex: 1,
     minWidth: 0,
@@ -56,12 +59,12 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     lineHeight: 20,
-    color: '#111111',
+    color: colors.shoppingText,
   },
   description: {
     fontSize: 12,
     lineHeight: 16,
-    color: '#303030',
+    color: colors.shoppingDescription,
   },
   values: {
     marginTop: 5,
@@ -70,7 +73,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 19,
     fontWeight: '700',
-    color: '#111111',
+    color: colors.shoppingText,
   },
   container: {
     flexDirection: 'row',

@@ -1,7 +1,8 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { useProfile } from '@/context/ProfileContext';
-import { theme } from '../constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 const ranking = [
   {
@@ -39,6 +40,8 @@ const ranking = [
 ];
 
 export default function ProfileRanking() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
   const { avatar } = useProfile();
 
   return (
@@ -89,7 +92,7 @@ export default function ProfileRanking() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   container: {
     gap: theme.spacing.xs,
   },

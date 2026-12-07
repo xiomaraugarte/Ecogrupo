@@ -1,4 +1,5 @@
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import {
@@ -13,6 +14,8 @@ import {
 import { useShopping } from '@/context/ShoppingContext';
 
 export default function ShoppingHeader() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const router = useRouter();
   const { totalProducts } = useShopping();
 
@@ -60,7 +63,7 @@ export default function ShoppingHeader() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     paddingTop: 14,
   },
@@ -81,7 +84,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     lineHeight: 29,
     fontWeight: '700',
-    color: '#080808',
+    color: colors.shoppingTitle,
     textAlign: 'center',
     paddingRight: 5,
   },

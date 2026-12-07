@@ -8,10 +8,13 @@ import HomeRankingCard from "@/components/HomeRankingCard";
 import HomeRecyclingCard from "@/components/HomeRecyclingCard";
 import HomeUserSummary from "@/components/HomeUserSummary";
 
-import { colors } from "@/constants/colors";
-import { theme } from "@/constants/theme";
+import type { AppTheme } from "@/constants/theme";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function Home() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
+
   return (
     <>
       <Head>
@@ -53,20 +56,21 @@ export default function Home() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.white,
-  },
+const createStyles = (theme: AppTheme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
 
-  scroll: {
-    flex: 1,
-  },
+    scroll: {
+      flex: 1,
+    },
 
-  content: {
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 24,
-    gap: theme.spacing.md,
-  },
-});
+    content: {
+      paddingHorizontal: 16,
+      paddingTop: 12,
+      paddingBottom: 24,
+      gap: theme.spacing.md,
+    },
+  });

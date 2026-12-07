@@ -3,6 +3,46 @@
 Registro de las actualizaciones y mejoras realizadas
 en la aplicación Ecogrupo.
 
+## [1.4.0] — MINOR
+
+### Nuevas funcionalidades
+
+- Implementación del modo oscuro en Ecogrupo.
+- Adaptación automática de la interfaz al tema del dispositivo mediante `useColorScheme`.
+- Cambio entre modo claro y oscuro sin necesidad de reiniciar la aplicación.
+
+### Correcciones y mejoras
+
+- Creación de paletas de colores para ambos modos.
+- Centralización de los colores de la interfaz.
+- Implementación del hook reutilizable `useAppTheme`.
+- Eliminación de colores escritos directamente en los componentes.
+- Unificación del color de fondo de Inicio con las demás pantallas.
+- Adaptación de tarjetas, botones, formularios, iconos, modales y pantallas de confirmación.
+- Adaptación de la imagen del mapa para reducir su brillo en modo oscuro.
+- Separación de los estilos del modal de edición de perfil.
+- Conservación de las funcionalidades y estructura visual de la aplicación.
+
+### Pruebas realizadas
+
+- Verificación de TypeScript sin errores.
+- Revisión de colores escritos directamente en los componentes.
+- Pruebas visuales en modo claro y oscuro en Android.
+- Verificación del cambio automático de tema.
+- Comprobación del límite de 250 líneas por archivo.
+
+### Issue
+
+[#67 — Dark Mode](https://github.com/xiomaraugarte/Ecogrupo/issues/67)
+
+### Justificación
+
+Se incrementó la versión MINOR debido a la incorporación de una nueva funcionalidad que permite adaptar automáticamente la interfaz de Ecogrupo al tema del dispositivo, mejorando la experiencia del usuario durante el uso nocturno y manteniendo la compatibilidad con las funcionalidades existentes.
+
+### Build
+
+Pendiente de generación.
+
 ## [1.3.0] — MINOR
 
 ### Nuevas funcionalidades

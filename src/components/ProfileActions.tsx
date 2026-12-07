@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import type { AppTheme } from '@/constants/theme';
 import { useProfile } from '@/context/ProfileContext';
-import { theme } from '../constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
+
 import EditProfileModal from './EditProfileModal';
 
 export default function ProfileActions() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
+
   const [editVisible, setEditVisible] = useState(false);
   const { isLoaded } = useProfile();
 
@@ -41,42 +46,43 @@ export default function ProfileActions() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: theme.spacing.sm,
-  },
+const createStyles = (theme: AppTheme) =>
+  StyleSheet.create({
+    container: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      gap: theme.spacing.sm,
+    },
 
-  button: {
-    flex: 1,
-    minHeight: theme.button.minHeight,
-    borderRadius: theme.button.borderRadius,
-    paddingVertical: theme.button.paddingVertical,
-    paddingHorizontal: theme.spacing.sm,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+    button: {
+      flex: 1,
+      minHeight: theme.button.minHeight,
+      borderRadius: theme.button.borderRadius,
+      paddingVertical: theme.button.paddingVertical,
+      paddingHorizontal: theme.spacing.sm,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
 
-  primaryButton: {
-    backgroundColor: theme.colors.buttonPrimary,
-  },
+    primaryButton: {
+      backgroundColor: theme.colors.buttonPrimary,
+    },
 
-  secondaryButton: {
-    backgroundColor: theme.colors.buttonSecondary,
-  },
+    secondaryButton: {
+      backgroundColor: theme.colors.buttonSecondary,
+    },
 
-  buttonText: {
-    fontSize: theme.button.fontSize,
-    fontWeight: theme.button.fontWeight,
-    textAlign: 'center',
-  },
+    buttonText: {
+      fontSize: theme.button.fontSize,
+      fontWeight: theme.button.fontWeight,
+      textAlign: 'center',
+    },
 
-  primaryText: {
-    color: theme.colors.buttonPrimaryText,
-  },
+    primaryText: {
+      color: theme.colors.buttonPrimaryText,
+    },
 
-  secondaryText: {
-    color: theme.colors.buttonSecondaryText,
-  },
-});
+    secondaryText: {
+      color: theme.colors.buttonSecondaryText,
+    },
+  });

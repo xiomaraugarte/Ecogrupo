@@ -1,5 +1,5 @@
-import { colors } from "@/constants/colors";
-import { theme } from '@/constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import {
@@ -23,6 +23,8 @@ export default function RecyclingCodeModal({
   onClose,
   onAccept,
 }: Props) {
+  const { theme, colors, isDark } = useAppTheme();
+  const styles = createStyles(theme, isDark);
   const [code, setCode] = useState("");
 
   const handleAccept = () => {
@@ -68,6 +70,7 @@ export default function RecyclingCodeModal({
             style={styles.input}
             placeholder="Introduzca el código aquí"
             placeholderTextColor={colors.textMuted}
+            keyboardAppearance={isDark ? "dark" : "light"}
             value={code}
             onChangeText={setCode}
             autoCapitalize="none"
@@ -82,64 +85,67 @@ export default function RecyclingCodeModal({
   );
 }
 
-const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: colors.recyclingOverlay,
-    justifyContent: "center",
-    paddingHorizontal: 18,
-  },
-  modal: {
-    backgroundColor: colors.recyclingModalBackground,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 18,
-    paddingHorizontal: 32,
-    paddingTop: 46,
-    paddingBottom: 44,
-    minHeight: 370,
-  },
-  closeButton: {
-    position: "absolute",
-    right: 12,
-    top: 10,
-    padding: 4,
-    zIndex: 1,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: colors.text,
-    marginBottom: 16,
-  },
-  description: {
-    fontSize: 19,
-    lineHeight: 25,
-    color: colors.text,
-    marginBottom: 20,
-  },
-  input: {
-    height: 58,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 16,
-    paddingHorizontal: 14,
-    fontSize: 16,
-    color: colors.text,
-  },
-  acceptButton: {
-    backgroundColor: theme.colors.buttonPrimary,
-    borderRadius: theme.button.borderRadius,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 34,
-    alignSelf: "center",
-    width: "55%",
-    minHeight: theme.button.minHeight,
-  },
-  acceptText: {
-    fontSize: theme.button.fontSize,
-    fontWeight: theme.button.fontWeight,
-    color: theme.colors.buttonPrimaryText,
-  },
-});
+const createStyles = (theme: AppTheme, isDark: boolean) => {
+  const { colors } = theme;
+  return StyleSheet.create({
+    overlay: {
+      flex: 1,
+      backgroundColor: colors.recyclingOverlay,
+      justifyContent: "center",
+      paddingHorizontal: 18,
+    },
+    modal: {
+      backgroundColor: colors.recyclingModalBackground,
+      borderWidth: 1,
+      borderColor: isDark ? colors.primarySoft : colors.border,
+      borderRadius: 18,
+      paddingHorizontal: 32,
+      paddingTop: 46,
+      paddingBottom: 44,
+      minHeight: 370,
+    },
+    closeButton: {
+      position: "absolute",
+      right: 12,
+      top: 10,
+      padding: 4,
+      zIndex: 1,
+    },
+    title: {
+      fontSize: 24,
+      fontWeight: "bold",
+      color: colors.text,
+      marginBottom: 16,
+    },
+    description: {
+      fontSize: 19,
+      lineHeight: 25,
+      color: colors.text,
+      marginBottom: 20,
+    },
+    input: {
+      height: 58,
+      borderWidth: 1,
+      borderColor: isDark ? colors.primarySoft : colors.border,
+      borderRadius: 16,
+      paddingHorizontal: 14,
+      fontSize: 16,
+      color: colors.text,
+    },
+    acceptButton: {
+      backgroundColor: theme.colors.buttonPrimary,
+      borderRadius: theme.button.borderRadius,
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: 34,
+      alignSelf: "center",
+      width: "55%",
+      minHeight: theme.button.minHeight,
+    },
+    acceptText: {
+      fontSize: theme.button.fontSize,
+      fontWeight: theme.button.fontWeight,
+      color: theme.colors.buttonPrimaryText,
+    },
+  });
+};

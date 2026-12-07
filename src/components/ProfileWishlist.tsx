@@ -7,7 +7,8 @@ import {
   Text,
   View,
 } from "react-native";
-import { theme } from "../constants/theme";
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 const wishlist = [
   {
@@ -25,6 +26,8 @@ const wishlist = [
 ];
 
 export default function ProfileWishlist() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
   return (
     <View style={styles.container}>
       <Text style={styles.subtitle}>¡Mira todo lo que te falta comprar!</Text>
@@ -68,7 +71,7 @@ export default function ProfileWishlist() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   container: {
     gap: theme.spacing.xs,
   },

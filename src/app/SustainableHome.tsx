@@ -14,11 +14,14 @@ import SustainableCategories from '@/components/SustainableCategories';
 import SustainableProductDetail from '@/components/SustainableProductDetail';
 import SustainableProductList from '@/components/SustainableProductList';
 
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { useShopping } from '@/context/ShoppingContext';
 import type { SustainableProduct } from '@/data/sustainableProducts';
 
 export default function SustainableHome() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const router = useRouter();
 
   const [selectedProduct, setSelectedProduct] =
@@ -85,7 +88,7 @@ export default function SustainableHome() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,

@@ -1,9 +1,12 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { useProfile } from '@/context/ProfileContext';
-import { theme } from '../constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 export default function ProfileUserSummary() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
   const { profile, avatar } = useProfile();
 
   return (
@@ -34,7 +37,7 @@ export default function ProfileUserSummary() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -65,7 +68,7 @@ const styles = StyleSheet.create({
     fontSize: theme.text.display,
     fontWeight: '900',
     lineHeight: 29,
-    color: theme.colors.black,
+    color: theme.colors.strongText,
     textAlign: 'center',
   },
 

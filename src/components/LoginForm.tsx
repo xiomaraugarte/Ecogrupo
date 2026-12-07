@@ -1,5 +1,6 @@
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { colors } from '../constants/colors';
+import type { AppColors } from "@/constants/colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type LoginFormProps = {
     correo: string;
@@ -14,6 +15,8 @@ export default function LoginForm({
     contrasena,
     setContrasena,
 }: LoginFormProps) {
+    const { colors, isDark } = useAppTheme();
+    const styles = createStyles(colors, isDark);
     return (
         <View style={styles.container}>
             <View style={styles.inputGroup}>
@@ -22,6 +25,7 @@ export default function LoginForm({
                     style={styles.input}
                     placeholder="ejemplo@gmail.com"
                     placeholderTextColor={colors.textMuted}
+                    keyboardAppearance={isDark ? "dark" : "light"}
                     keyboardType="email-address"
                     autoCapitalize="none"
                     value={correo}
@@ -35,6 +39,7 @@ export default function LoginForm({
                     style={styles.input}
                     placeholder="****************"
                     placeholderTextColor={colors.textMuted}
+                    keyboardAppearance={isDark ? "dark" : "light"}
                     secureTextEntry
                     value={contrasena}
                     onChangeText={setContrasena}
@@ -49,23 +54,24 @@ export default function LoginForm({
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors, isDark: boolean) =>
+  StyleSheet.create({
     container: {
         width: '100%',
         paddingVertical: 10,
         gap: 20,
     },
     inputGroup: { gap: 8, },
-    label: { fontSize: 18, fontWeight: 'bold', color: '#000000', },
+    label: { fontSize: 18, fontWeight: 'bold', color: colors.strongText, },
     input: {
         height: 52,
         borderWidth: 1.5,
-        borderColor: colors.border,
+        borderColor: isDark ? colors.primarySoft : colors.border,
         borderRadius: 26,
         paddingHorizontal: 20,
         fontSize: 16,
         color: colors.text,
-        backgroundColor: 'transparent',
+        backgroundColor: colors.transparent,
     },
     forgotPasswordButton: {
         alignSelf: 'flex-start',

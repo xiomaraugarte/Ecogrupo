@@ -1,9 +1,10 @@
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import CartBadge from '@/components/CartBadge';
 import CartFooter from '@/components/CartFooter';
 import CartHeader from '@/components/CartHeader';
 import CartItemList from '@/components/CartItemList';
 
-import { colors } from '@/constants/colors';
 import { useShopping } from '@/context/ShoppingContext';
 
 import { MaterialIcons } from '@expo/vector-icons';
@@ -11,6 +12,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function CartScreen() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const {
     items,
     increase,
@@ -70,7 +73,7 @@ export default function CartScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,

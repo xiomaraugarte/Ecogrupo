@@ -1,4 +1,5 @@
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { StyleSheet, Text, View } from 'react-native';
 
 export interface OrderItem {
@@ -18,6 +19,8 @@ const DEFAULT_ITEMS: OrderItem[] = [
 ];
 
 export default function SuccessOrderSummary({ items = DEFAULT_ITEMS }: SuccessOrderSummaryProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   return (
     <View style={styles.container}>
       <Text style={styles.sectionTitle}>Este es tu pedido</Text>
@@ -41,7 +44,7 @@ export default function SuccessOrderSummary({ items = DEFAULT_ITEMS }: SuccessOr
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     paddingHorizontal: 20,
     marginTop: 16,
@@ -49,7 +52,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: colors.black,
+    color: colors.strongText,
     marginBottom: 12,
   },
   listContainer: {
@@ -68,6 +71,6 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: 16,
-    color: colors.textMuted,
+    color: colors.text,
   },
 });

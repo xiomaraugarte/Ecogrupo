@@ -11,10 +11,14 @@ import ProfileStreakCard from "@/components/ProfileStreakCard";
 import ProfileUserSummary from "@/components/ProfileUserSummary";
 import ProfileWishlist from "@/components/ProfileWishlist";
 
-import { theme } from "../../constants/theme";
+import type { AppTheme } from "@/constants/theme";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function Profile() {
   const router = useRouter();
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
+
   const { section } = useLocalSearchParams<{ section?: string }>();
 
   const scrollRef = useRef<ScrollView>(null);
@@ -35,7 +39,7 @@ export default function Profile() {
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [section, rankingY, router]);
+  }, [section, rankingY, router, theme.spacing.md]);
 
   return (
     <>
@@ -74,15 +78,16 @@ export default function Profile() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  container: {
-    paddingHorizontal: theme.spacing.md,
-    paddingTop: theme.spacing.sm,
-    paddingBottom: theme.spacing.xl,
-    gap: theme.spacing.lg,
-  },
-});
+const createStyles = (theme: AppTheme) =>
+  StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+    container: {
+      paddingHorizontal: theme.spacing.md,
+      paddingTop: theme.spacing.sm,
+      paddingBottom: theme.spacing.xl,
+      gap: theme.spacing.lg,
+    },
+  });
