@@ -1,12 +1,38 @@
-import { StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors } from "../constants/colors";
+import { hasCompletedOnboarding } from "../storage/data";
 import Login from "./Login";
 
 export default function Index() {
+  const router = useRouter();
+  const [isChecking, setIsChecking] = useState(true);
+
+  useEffect(() => {
+    const checkOnboarding = async () => {
+      const completed = await hasCompletedOnboarding();
+      if (!completed) {
+        router.replace("../Onboarding");
+      } else {
+        setIsChecking(false);
+      }
+    };
+
+    checkOnboarding();
+  }, [router]);
+
+  if (isChecking) {
+    return (
+      <SafeAreaView style={[styles.screen, styles.centered]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.screen}>
-      {/* <Login /> */}
       <Login />
     </SafeAreaView>
   );
@@ -16,6 +42,10 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  centered: {
+    justifyContent: "center",
+    alignItems: "center",
   },
   content: {
     flex: 1,
