@@ -1,4 +1,5 @@
-
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -13,6 +14,8 @@ export default function ShoppingQuantityControl({
   onIncrease,
   onDecrease,
 }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   if (quantity === 0) {
     return (
       <Pressable
@@ -21,7 +24,7 @@ export default function ShoppingQuantityControl({
         accessibilityRole="button"
         accessibilityLabel="Añadir producto"
       >
-        <MaterialIcons name="add" size={53} color="#222222" />
+        <MaterialIcons name="add" size={53} color={colors.shoppingQuantityIcon} />
       </Pressable>
     );
   }
@@ -37,7 +40,7 @@ export default function ShoppingQuantityControl({
         <MaterialIcons
           name={quantity === 1 ? 'delete-outline' : 'remove'}
           size={32}
-          color="#222222"
+          color={colors.shoppingQuantityIcon}
         />
       </Pressable>
 
@@ -51,13 +54,13 @@ export default function ShoppingQuantityControl({
         accessibilityRole="button"
         accessibilityLabel="Añadir otra unidad"
       >
-        <MaterialIcons name="add" size={36} color="#222222" />
+        <MaterialIcons name="add" size={36} color={colors.shoppingQuantityIcon} />
       </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   addOnly: {
     width: '100%',
     height: 80,
@@ -67,7 +70,7 @@ const styles = StyleSheet.create({
   selector: {
     width: '100%',
     minHeight: 64,
-    backgroundColor: '#E3E1E1',
+    backgroundColor: colors.shoppingQuantityBackground,
     borderRadius: 24,
     flexDirection: 'row',
     alignItems: 'center',
@@ -82,7 +85,7 @@ const styles = StyleSheet.create({
   },
   quantity: {
     fontSize: 19,
-    color: '#111111',
+    color: colors.shoppingText,
     fontWeight: '500',
   },
 });

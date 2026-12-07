@@ -1,8 +1,6 @@
-import { colors } from './colors';
+import { darkColors, lightColors } from './colors';
 
-export const theme = {
-  colors,
-
+const baseTheme = {
   spacing: {
     xs: 4,
     sm: 8,
@@ -46,3 +44,15 @@ export const theme = {
     fontWeight: '600' as const,
   },
 };
+
+export const lightTheme = {
+  ...baseTheme,
+  colors: lightColors,
+};
+
+export const darkTheme = {
+  ...baseTheme,
+  colors: darkColors,
+};
+
+export type AppTheme = typeof lightTheme;

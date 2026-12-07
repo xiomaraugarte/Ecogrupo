@@ -1,4 +1,5 @@
-import { theme } from '@/constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { MaterialIcons } from '@expo/vector-icons';
 import {
   Image,
@@ -8,7 +9,6 @@ import {
   View,
 } from 'react-native';
 
-import { colors } from '@/constants/colors';
 import type { SustainableProduct } from '@/data/sustainableProducts';
 
 type Props = {
@@ -26,6 +26,8 @@ export default function SustainableProductItem({
   onDecrease,
   onViewMore,
 }: Props) {
+  const { theme, colors } = useAppTheme();
+  const styles = createStyles(theme);
   return (
     <View style={styles.container}>
       <Image source={product.image} style={styles.image} />
@@ -80,7 +82,7 @@ export default function SustainableProductItem({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -99,12 +101,12 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 16,
-    color: colors.text,
+    color: theme.colors.text,
   },
   price: {
     fontSize: 15,
     fontWeight: '600',
-    color: colors.text,
+    color: theme.colors.text,
   },
   moreButton: {
     borderWidth: 1,
@@ -132,7 +134,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.controlBackground,
+    backgroundColor: theme.colors.controlBackground,
     borderRadius: 15,
     paddingHorizontal: 5,
     paddingVertical: 9,
@@ -140,7 +142,7 @@ const styles = StyleSheet.create({
   },
   quantity: {
     fontSize: 15,
-    color: colors.text,
+    color: theme.colors.text,
     minWidth: 12,
     textAlign: 'center',
   },

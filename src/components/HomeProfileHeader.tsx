@@ -1,10 +1,13 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
 import { useProfile } from '@/context/ProfileContext';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 export default function HomeProfileHeader() {
   const { profile, avatar } = useProfile();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   return (
     <View style={styles.container}>
@@ -21,27 +24,28 @@ export default function HomeProfileHeader() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    minHeight: 76,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    container: {
+      minHeight: 76,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
 
-  greeting: {
-    flex: 1,
-    fontSize: 29,
-    fontWeight: '900',
-    fontStyle: 'italic',
-    color: colors.black,
-  },
+    greeting: {
+      flex: 1,
+      fontSize: 29,
+      fontWeight: '900',
+      fontStyle: 'italic',
+      color: colors.homeText,
+    },
 
-  avatar: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    backgroundColor: colors.avatarBackground,
-    marginLeft: 8,
-  },
-});
+    avatar: {
+      width: 58,
+      height: 58,
+      borderRadius: 29,
+      backgroundColor: colors.avatarBackground,
+      marginLeft: 8,
+    },
+  });

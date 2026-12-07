@@ -8,14 +8,16 @@ import {
   View,
 } from 'react-native';
 
-import { colors } from '@/constants/colors';
-import { theme } from '@/constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 import RecyclingCodeModal from './RecyclingCodeModal';
 import RecyclingPointsModal from './RecyclingPointsModal';
 
 export default function HomeRecyclingCard() {
   const router = useRouter();
+  const { theme, colors } = useAppTheme();
+  const styles = createStyles(theme);
 
   const [codeModalVisible, setCodeModalVisible] = useState(false);
   const [pointsModalVisible, setPointsModalVisible] = useState(false);
@@ -32,7 +34,7 @@ export default function HomeRecyclingCard() {
           <MaterialIcons
             name="recycling"
             size={70}
-            color={colors.white}
+            color={colors.onRecyclingCard}
           />
 
           <View style={styles.textContainer}>
@@ -86,55 +88,59 @@ export default function HomeRecyclingCard() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.recyclingCard,
-    borderRadius: 24,
-    padding: 20,
-    gap: 14,
-  },
+const createStyles = (theme: AppTheme) => {
+  const { colors } = theme;
 
-  top: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
+  return StyleSheet.create({
+    container: {
+      backgroundColor: colors.recyclingCard,
+      borderRadius: 24,
+      padding: 20,
+      gap: 14,
+    },
 
-  textContainer: {
-    flex: 1,
-  },
+    top: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+    },
 
-  title: {
-    color: colors.white,
-    fontSize: 19,
-    fontWeight: 'bold',
-  },
+    textContainer: {
+      flex: 1,
+    },
 
-  description: {
-    color: colors.white,
-    fontSize: 14,
-  },
+    title: {
+      color: colors.onRecyclingCard,
+      fontSize: 19,
+      fontWeight: 'bold',
+    },
 
-  buttons: {
-    flexDirection: 'row',
-    gap: 10,
-  },
+    description: {
+      color: colors.onRecyclingCard,
+      fontSize: 14,
+    },
 
-  button: {
-    flex: 1,
-    minHeight: theme.button.minHeight,
-    backgroundColor: colors.buttonSecondary,
-    borderRadius: theme.button.borderRadius,
-    paddingHorizontal: 8,
-    paddingVertical: theme.button.paddingVertical,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+    buttons: {
+      flexDirection: 'row',
+      gap: 10,
+    },
 
-  buttonText: {
-    color: colors.buttonSecondaryText,
-    textAlign: 'center',
-    fontSize: theme.button.fontSize,
-    fontWeight: theme.button.fontWeight,
-  },
-});
+    button: {
+      flex: 1,
+      minHeight: theme.button.minHeight,
+      backgroundColor: colors.buttonSecondary,
+      borderRadius: theme.button.borderRadius,
+      paddingHorizontal: 8,
+      paddingVertical: theme.button.paddingVertical,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+
+    buttonText: {
+      color: colors.buttonSecondaryText,
+      textAlign: 'center',
+      fontSize: theme.button.fontSize,
+      fontWeight: theme.button.fontWeight,
+    },
+  });
+};

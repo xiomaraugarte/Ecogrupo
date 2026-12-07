@@ -1,9 +1,12 @@
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Image, Platform, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function CartHeader() {
+    const { colors } = useAppTheme();
+    const styles = createStyles(colors);
     const router = useRouter();
 
     return (
@@ -29,7 +32,7 @@ export default function CartHeader() {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
     container: {
         width: '100%',
         paddingHorizontal: 20,
@@ -63,7 +66,7 @@ const styles = StyleSheet.create({
     screenTitle: {
         fontSize: 26,
         fontWeight: 'bold',
-        color: colors.black,
+        color: colors.strongText,
         textAlign: 'center',
     },
     rightSpacer: {

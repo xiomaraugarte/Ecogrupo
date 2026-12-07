@@ -1,7 +1,10 @@
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { StyleSheet, Text, View } from 'react-native';
 
 export default function CartBadge() {
+    const { colors } = useAppTheme();
+    const styles = createStyles(colors);
     return (
         <View style={styles.badgeContainer}>
             <View style={styles.badge}>
@@ -11,13 +14,13 @@ export default function CartBadge() {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
     badgeContainer: {
         alignItems: 'center',
         marginVertical: 14,
     },
     badge: {
-        backgroundColor: '#4A2810',
+        backgroundColor: colors.cartBadge,
         paddingVertical: 6,
         paddingHorizontal: 24,
         borderRadius: 20,

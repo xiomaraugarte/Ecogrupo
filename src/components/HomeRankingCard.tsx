@@ -2,11 +2,13 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '@/constants/colors';
-import { theme } from '@/constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 export default function HomeRankingCard() {
   const router = useRouter();
+  const { theme, colors } = useAppTheme();
+  const styles = createStyles(theme);
 
   return (
     <View style={styles.container}>
@@ -51,66 +53,70 @@ export default function HomeRankingCard() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.rankingCard,
-    borderRadius: 24,
-    padding: 20,
-    gap: 6,
-  },
+const createStyles = (theme: AppTheme) => {
+  const { colors } = theme;
 
-  title: {
-    fontSize: 19,
-    fontWeight: 'bold',
-    color: colors.rankingText,
-  },
+  return StyleSheet.create({
+    container: {
+      backgroundColor: colors.rankingCard,
+      borderRadius: 24,
+      padding: 20,
+      gap: 6,
+    },
 
-  content: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
+    title: {
+      fontSize: 19,
+      fontWeight: 'bold',
+      color: colors.rankingText,
+    },
 
-  information: {
-    flex: 1,
-    gap: 10,
-  },
+    content: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
 
-  description: {
-    fontSize: 12,
-    color: colors.black,
-  },
+    information: {
+      flex: 1,
+      gap: 10,
+    },
 
-  progressBackground: {
-    height: 27,
-    backgroundColor: colors.rankingProgressBackground,
-    borderRadius: 20,
-    overflow: 'hidden',
-  },
+    description: {
+      fontSize: 12,
+      color: colors.homeText,
+    },
 
-  progress: {
-    width: '85%',
-    height: '100%',
-    backgroundColor: colors.rankingProgress,
-    borderRadius: 20,
-  },
+    progressBackground: {
+      height: 27,
+      backgroundColor: colors.rankingProgressBackground,
+      borderRadius: 20,
+      overflow: 'hidden',
+    },
 
-  button: {
-    alignSelf: 'center',
-    minHeight: theme.button.minHeight,
-    backgroundColor: colors.buttonPrimary,
-    borderRadius: theme.button.borderRadius,
-    paddingVertical: theme.button.paddingVertical,
-    paddingHorizontal: theme.button.paddingHorizontal,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 4,
-  },
+    progress: {
+      width: '85%',
+      height: '100%',
+      backgroundColor: colors.rankingProgress,
+      borderRadius: 20,
+    },
 
-  buttonText: {
-    color: colors.buttonPrimaryText,
-    fontSize: theme.button.fontSize,
-    fontWeight: theme.button.fontWeight,
-    textAlign: 'center',
-  },
-});
+    button: {
+      alignSelf: 'center',
+      minHeight: theme.button.minHeight,
+      backgroundColor: colors.buttonPrimary,
+      borderRadius: theme.button.borderRadius,
+      paddingVertical: theme.button.paddingVertical,
+      paddingHorizontal: theme.button.paddingHorizontal,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginTop: 4,
+    },
+
+    buttonText: {
+      color: colors.buttonPrimaryText,
+      fontSize: theme.button.fontSize,
+      fontWeight: theme.button.fontWeight,
+      textAlign: 'center',
+    },
+  });
+};

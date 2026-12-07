@@ -1,18 +1,21 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Tabs } from 'expo-router';
-import { colors } from '../../constants/colors';
+
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 export default function TabsLayout() {
+  const { colors } = useAppTheme();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.primary,
+        tabBarActiveTintColor: colors.navigationIcon,
+        tabBarInactiveTintColor: colors.navigationIcon,
         tabBarStyle: {
           height: 78,
-          backgroundColor: '#AFC99F',
+          backgroundColor: colors.navigationBackground,
           borderTopWidth: 0,
           elevation: 0,
           shadowOpacity: 0,
@@ -25,7 +28,7 @@ export default function TabsLayout() {
           borderRadius: 14,
           overflow: 'hidden',
         },
-        tabBarActiveBackgroundColor: '#FFFFFF',
+        tabBarActiveBackgroundColor: colors.navigationActive,
         tabBarIconStyle: {
           width: 32,
           height: 32,
@@ -38,11 +41,11 @@ export default function TabsLayout() {
         name="Home"
         options={{
           title: 'Inicio',
-          tabBarIcon: () => (
+          tabBarIcon: ({ color }) => (
             <MaterialIcons
               name="home"
               size={35}
-              color={colors.primary}
+              color={color}
             />
           ),
         }}
@@ -57,11 +60,11 @@ export default function TabsLayout() {
         name="shopping"
         options={{
           title: 'Potted Plant',
-          tabBarIcon: () => (
+          tabBarIcon: ({ color }) => (
             <MaterialIcons
               name="local-florist"
               size={35}
-              color={colors.primary}
+              color={color}
             />
           ),
         }}
@@ -71,11 +74,11 @@ export default function TabsLayout() {
         name="map"
         options={{
           title: 'Map',
-          tabBarIcon: () => (
+          tabBarIcon: ({ color }) => (
             <MaterialIcons
               name="map"
               size={35}
-              color={colors.primary}
+              color={color}
             />
           ),
         }}
@@ -85,11 +88,11 @@ export default function TabsLayout() {
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: () => (
+          tabBarIcon: ({ color }) => (
             <MaterialIcons
               name="person"
               size={35}
-              color={colors.primary}
+              color={color}
             />
           ),
         }}

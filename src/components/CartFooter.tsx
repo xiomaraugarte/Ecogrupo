@@ -1,5 +1,5 @@
-import { colors } from '@/constants/colors';
-import { theme } from '@/constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -12,6 +12,8 @@ export default function CartFooter({
   totalBs,
   totalPoints,
 }: CartFooterProps) {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
   const router = useRouter();
 
   return (
@@ -37,7 +39,7 @@ export default function CartFooter({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   footer: {
     paddingHorizontal: 20,
     paddingBottom: 20,
@@ -52,26 +54,26 @@ const styles = StyleSheet.create({
   totalLabel: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: colors.black,
+    color: theme.colors.strongText,
   },
 
   totalBsText: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: colors.black,
+    color: theme.colors.strongText,
   },
 
   totalPointsText: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: colors.black,
+    color: theme.colors.strongText,
     textAlign: 'right',
     marginTop: 4,
     marginBottom: 16,
   },
 
   payButton: {
-    backgroundColor: colors.buttonPrimary,
+    backgroundColor: theme.colors.buttonPrimary,
     minHeight: theme.button.minHeight,
     paddingVertical: theme.button.paddingVertical,
     paddingHorizontal: theme.button.paddingHorizontal,
@@ -81,7 +83,7 @@ const styles = StyleSheet.create({
   },
 
   payButtonText: {
-    color: colors.buttonPrimaryText,
+    color: theme.colors.buttonPrimaryText,
     fontSize: theme.button.fontSize,
     fontWeight: theme.button.fontWeight,
   },

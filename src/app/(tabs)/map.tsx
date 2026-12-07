@@ -2,10 +2,15 @@ import Head from "expo-router/head";
 
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import EcoMap from "../../components/EcoMap";
-import { colors } from "../../constants/colors";
+
+import EcoMap from "@/components/EcoMap";
+import type { AppColors } from "@/constants/colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function MapScreen() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   return (
     <>
       <Head>
@@ -16,6 +21,7 @@ export default function MapScreen() {
         />
         <meta name="robots" content="index, follow" />
       </Head>
+
       <SafeAreaView style={styles.screen}>
         <EcoMap />
       </SafeAreaView>
@@ -23,6 +29,10 @@ export default function MapScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-});
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+  });

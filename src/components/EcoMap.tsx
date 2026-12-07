@@ -1,10 +1,21 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { colors } from "../constants/colors";
-import { Place, PLACES } from "../constants/places";
+import {
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+
+import type { AppColors } from "@/constants/colors";
+import { Place, PLACES } from "@/constants/places";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function EcoMap() {
+  const { colors, isDark } = useAppTheme();
+  const styles = createStyles(colors, isDark);
+
   const [selected, setSelected] = useState<Place | null>(null);
 
   return (
@@ -20,12 +31,19 @@ export default function EcoMap() {
           key={place.id}
           style={[
             styles.markerContainer,
-            { left: `${place.xPercent}%`, top: `${place.yPercent}%` },
+            {
+              left: `${place.xPercent}%`,
+              top: `${place.yPercent}%`,
+            },
           ]}
           onPress={() => setSelected(place)}
           activeOpacity={0.7}
         >
-          <MaterialIcons name="recycling" size={38} color={colors.primary} />
+          <MaterialIcons
+            name="recycling"
+            size={38}
+            color={colors.primary}
+          />
         </TouchableOpacity>
       ))}
 
@@ -38,23 +56,45 @@ export default function EcoMap() {
                 size={32}
                 color={colors.primarySoft}
               />
-              <Text style={styles.cardTitle}>{selected.name}</Text>
+
+              <Text style={styles.cardTitle}>
+                {selected.name}
+              </Text>
             </View>
+
             <TouchableOpacity
               onPress={() => setSelected(null)}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              hitSlop={{
+                top: 10,
+                bottom: 10,
+                left: 10,
+                right: 10,
+              }}
             >
-              <MaterialIcons name="close" size={24} color={colors.text} />
+              <MaterialIcons
+                name="close"
+                size={24}
+                color={colors.text}
+              />
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.addressText}>{selected.address}</Text>
+          <Text style={styles.addressText}>
+            {selected.address}
+          </Text>
 
-          <Text style={styles.distanceText}>{selected.distance}</Text>
+          <Text style={styles.distanceText}>
+            {selected.distance}
+          </Text>
 
           <View style={styles.materialsContainer}>
-            <Text style={styles.materialsTitle}>Materiales aceptados</Text>
-            <Text style={styles.materialsText}>{selected.materials}</Text>
+            <Text style={styles.materialsTitle}>
+              Materiales aceptados
+            </Text>
+
+            <Text style={styles.materialsText}>
+              {selected.materials}
+            </Text>
           </View>
         </View>
       )}
@@ -62,80 +102,101 @@ export default function EcoMap() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    position: "relative",
-  },
-  map: {
-    width: "100%",
-    height: "100%",
-  },
-  markerContainer: {
-    position: "absolute",
-    transform: [{ translateX: -19 }, { translateY: -19 }],
-    zIndex: 2,
-  },
-  card: {
-    position: "absolute",
-    left: 20,
-    right: 20,
-    bottom: 30,
-    backgroundColor: colors.white,
-    borderRadius: 16,
-    padding: 20,
-    borderWidth: 1.5,
-    borderColor: colors.highlight,
-    alignItems: "center",
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 6,
-    zIndex: 10,
-  },
-  cardHeader: {
-    width: "100%",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  headerLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
-  cardTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
-    color: colors.black,
-  },
-  addressText: {
-    fontSize: 16,
-    color: colors.text,
-    textAlign: "center",
-    lineHeight: 22,
-    marginBottom: 12,
-  },
-  distanceText: {
-    fontSize: 15,
-    color: colors.text,
-    textAlign: "center",
-    marginBottom: 16,
-  },
-  materialsContainer: {
-    alignItems: "center",
-  },
-  materialsTitle: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: colors.black,
-    marginBottom: 2,
-  },
-  materialsText: {
-    fontSize: 14,
-    color: colors.text,
-    textAlign: "center",
-  },
-});
+const createStyles = (colors: AppColors, isDark: boolean) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      position: "relative",
+      backgroundColor: colors.background,
+    },
+
+    map: {
+      width: "100%",
+      height: "100%",
+      opacity: isDark ? 0.6 : 1,
+    },
+
+    markerContainer: {
+      position: "absolute",
+      transform: [
+        { translateX: -19 },
+        { translateY: -19 },
+      ],
+      backgroundColor: isDark
+        ? colors.background
+        : colors.transparent,
+      borderRadius: 19,
+      zIndex: 2,
+    },
+
+    card: {
+      position: "absolute",
+      left: 20,
+      right: 20,
+      bottom: 30,
+      backgroundColor: colors.card,
+      borderRadius: 16,
+      padding: 20,
+      borderWidth: 1.5,
+      borderColor: colors.highlight,
+      alignItems: "center",
+      shadowColor: colors.black,
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.15,
+      shadowRadius: 6,
+      elevation: 6,
+      zIndex: 10,
+    },
+
+    cardHeader: {
+      width: "100%",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: 16,
+    },
+
+    headerLeft: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+    },
+
+    cardTitle: {
+      fontSize: 20,
+      fontWeight: "bold",
+      color: colors.strongText,
+    },
+
+    addressText: {
+      fontSize: 16,
+      color: colors.text,
+      textAlign: "center",
+      lineHeight: 22,
+      marginBottom: 12,
+    },
+
+    distanceText: {
+      fontSize: 15,
+      color: colors.text,
+      textAlign: "center",
+      marginBottom: 16,
+    },
+
+    materialsContainer: {
+      alignItems: "center",
+    },
+
+    materialsTitle: {
+      fontSize: 16,
+      fontWeight: "bold",
+      color: colors.strongText,
+      marginBottom: 2,
+    },
+
+    materialsText: {
+      fontSize: 14,
+      color: colors.text,
+      textAlign: "center",
+    },
+  });

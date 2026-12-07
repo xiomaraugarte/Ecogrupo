@@ -1,3 +1,5 @@
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -7,9 +9,10 @@ import ShoppingDescription from '@/components/ShoppingDescription';
 import ShoppingHeader from '@/components/ShoppingHeader';
 import ShoppingProductList from '@/components/ShoppingProductList';
 
-import { theme } from '../../constants/theme';
 
 export default function Shopping() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
   return (
     <SafeAreaView
       style={styles.container}
@@ -33,7 +36,7 @@ export default function Shopping() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,

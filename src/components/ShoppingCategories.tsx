@@ -1,7 +1,11 @@
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function ShoppingCategories() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const router = useRouter();
 
   return (
@@ -26,7 +30,7 @@ export default function ShoppingCategories() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -39,15 +43,15 @@ const styles = StyleSheet.create({
     width: 91,
     height: 49,
     borderWidth: 1,
-    borderColor: '#17694C',
+    borderColor: colors.sustainableBorder,
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'transparent',
+    backgroundColor: colors.transparent,
   },
 
   selected: {
-    backgroundColor: '#DCEAB9',
+    backgroundColor: colors.sustainableSelected,
     borderWidth: 3,
   },
 
@@ -55,6 +59,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 18,
     textAlign: 'center',
-    color: '#111111',
+    color: colors.shoppingText,
   },
 });

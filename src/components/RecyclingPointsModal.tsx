@@ -1,4 +1,3 @@
-
 import { MaterialIcons } from '@expo/vector-icons';
 import {
     Modal,
@@ -8,7 +7,8 @@ import {
     View,
 } from 'react-native';
 
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 type RecyclingPointsModalProps = {
   visible: boolean;
@@ -27,6 +27,8 @@ export default function RecyclingPointsModal({
   visible,
   onClose,
 }: RecyclingPointsModalProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   return (
     <Modal
       visible={visible}
@@ -48,7 +50,7 @@ export default function RecyclingPointsModal({
               <MaterialIcons
                 name="close"
                 size={42}
-                color={colors.white}
+                color={colors.onRecyclingCard}
               />
             </Pressable>
 
@@ -56,7 +58,7 @@ export default function RecyclingPointsModal({
               <MaterialIcons
                 name="recycling"
                 size={80}
-                color={colors.white}
+                color={colors.onRecyclingCard}
               />
 
               <Text style={styles.title}>
@@ -116,22 +118,22 @@ export default function RecyclingPointsModal({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.35)',
+    backgroundColor: colors.recyclingPointsOverlay,
     justifyContent: 'center',
     paddingHorizontal: 12,
   },
 
   frame: {
-    backgroundColor: '#F3F8EF',
+    backgroundColor: colors.recyclingPointsFrame,
     borderRadius: 40,
     padding: 12,
   },
 
   container: {
-    backgroundColor: colors.recyclingCard,
+    backgroundColor: colors.recyclingPointsBackground,
     borderRadius: 48,
     paddingHorizontal: 24,
     paddingTop: 90,
@@ -154,14 +156,14 @@ const styles = StyleSheet.create({
 
   title: {
     flex: 1,
-    color: colors.white,
+    color: colors.onRecyclingCard,
     fontSize: 29,
     fontWeight: 'bold',
     lineHeight: 34,
   },
 
   description: {
-    color: colors.white,
+    color: colors.onRecyclingCard,
     fontSize: 22,
     lineHeight: 29,
     marginBottom: 24,
@@ -174,12 +176,12 @@ const styles = StyleSheet.create({
   tableHeader: {
     flexDirection: 'row',
     borderBottomWidth: 3,
-    borderBottomColor: colors.white,
+    borderBottomColor: colors.onRecyclingCard,
   },
 
   headerText: {
     flex: 1,
-    color: colors.white,
+    color: colors.onRecyclingCard,
     fontSize: 27,
     fontWeight: 'bold',
     textAlign: 'center',
@@ -189,7 +191,7 @@ const styles = StyleSheet.create({
   tableRow: {
     flexDirection: 'row',
     borderBottomWidth: 3,
-    borderBottomColor: colors.white,
+    borderBottomColor: colors.onRecyclingCard,
     minHeight: 49,
     alignItems: 'center',
   },
@@ -200,7 +202,7 @@ const styles = StyleSheet.create({
 
   cellText: {
     flex: 1,
-    color: colors.white,
+    color: colors.onRecyclingCard,
     fontSize: 21,
     textAlign: 'center',
     paddingVertical: 8,
@@ -208,6 +210,6 @@ const styles = StyleSheet.create({
 
   leftCell: {
     borderRightWidth: 3,
-    borderRightColor: colors.white,
+    borderRightColor: colors.onRecyclingCard,
   },
 });

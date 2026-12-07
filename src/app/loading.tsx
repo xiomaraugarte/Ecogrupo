@@ -1,10 +1,13 @@
-import { colors } from "@/constants/colors";
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { Lemon_400Regular, useFonts } from "@expo-google-fonts/lemon";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 export default function Loading() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const router = useRouter();
 
   const [fontsLoaded] = useFonts({
@@ -38,7 +41,7 @@ export default function Loading() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,

@@ -5,7 +5,8 @@ import Buttonprin from "@/components/Buttonprin";
 import Buttonsec from "@/components/Buttonsec";
 import Header from "@/components/Header";
 import RegisterForm from "@/components/LoginForm";
-import { colors } from "@/constants/colors";
+import type { AppColors } from "@/constants/colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -18,6 +19,8 @@ import {
 } from "react-native";
 
 export default function Login() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const router = useRouter();
   const [correo, setCorreo] = useState("");
   const [contrasena, setContrasena] = useState("");
@@ -94,7 +97,8 @@ export default function Login() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { flex: 1, padding: 20, gap: 16 },
 });

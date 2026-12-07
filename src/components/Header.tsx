@@ -1,9 +1,12 @@
 import { Lemon_400Regular, useFonts } from "@expo-google-fonts/lemon";
 import { Image } from "expo-image";
 import { StyleSheet, Text, View } from "react-native";
-import { colors } from "../constants/colors";
+import type { AppColors } from "@/constants/colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function Header() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const [fontsLoaded] = useFonts({
     Lemon: Lemon_400Regular,
   });
@@ -24,7 +27,8 @@ export default function Header() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
   header: {
     width: "100%",
     alignItems: "center",

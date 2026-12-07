@@ -3,7 +3,8 @@ import Head from "expo-router/head";
 import Buttonprin from "@/components/Buttonprin";
 import Header from "@/components/Header";
 import RegisterForm from "@/components/RegisterForm";
-import { colors } from "@/constants/colors";
+import type { AppColors } from "@/constants/colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -15,6 +16,8 @@ import {
 } from "react-native";
 
 export default function Register() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const [name, setName] = useState("");
   const [pais, setPais] = useState("");
   const [correo, setCorreo] = useState("");
@@ -104,7 +107,8 @@ export default function Register() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { flex: 1, padding: 20, gap: 16 },
 });

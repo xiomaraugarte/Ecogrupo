@@ -1,9 +1,12 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { Image, Pressable, StyleSheet, View } from "react-native";
-import { theme } from "../constants/theme";
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 export default function ProfileHeader() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
   const router = useRouter();
 
   return (
@@ -18,7 +21,7 @@ export default function ProfileHeader() {
         <MaterialIcons
           name="shopping-cart"
           size={theme.icon.lg}
-          color={theme.colors.white}
+          color={theme.colors.buttonPrimaryText}
           accessibilityRole="button"
           accessibilityLabel="Abrir carrito de compras"
         />
@@ -27,7 +30,7 @@ export default function ProfileHeader() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   container: {
     height: theme.spacing.xxxl,
     alignItems: "center",
@@ -45,7 +48,7 @@ const styles = StyleSheet.create({
     width: 55,
     height: 55,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.buttonPrimary,
     alignItems: "center",
     justifyContent: "center",
   },

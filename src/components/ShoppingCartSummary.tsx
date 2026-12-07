@@ -1,4 +1,5 @@
-import { theme } from '@/constants/theme';
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,6 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShopping } from '@/context/ShoppingContext';
 
 export default function ShoppingCartSummary() {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
   const router = useRouter();
   const { totalPoints, totalPrice, totalProducts } = useShopping();
   const insets = useSafeAreaInsets();
@@ -50,9 +53,9 @@ export default function ShoppingCartSummary() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: AppTheme) => StyleSheet.create({
   container: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: theme.colors.card,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 22,
@@ -65,13 +68,13 @@ const styles = StyleSheet.create({
   points: {
     fontSize: 22,
     fontWeight: '700',
-    color: '#000000',
+    color: theme.colors.strongText,
     marginBottom: 2,
   },
   detail: {
     fontSize: 18,
     lineHeight: 23,
-    color: '#111111',
+    color: theme.colors.shoppingText,
   },
   button: {
     flex: 1.5,

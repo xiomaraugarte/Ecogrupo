@@ -1,5 +1,5 @@
-
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import {
@@ -12,6 +12,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function StreakSuccess() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
   const router = useRouter();
   const scale = useRef(new Animated.Value(0.5)).current;
   const opacity = useRef(new Animated.Value(0)).current;
@@ -66,10 +68,10 @@ export default function StreakSuccess() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.white,
+    backgroundColor: colors.card,
   },
   content: {
     flex: 1,
@@ -87,7 +89,7 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: '900',
     fontStyle: 'italic',
-    color: '#000000',
+    color: colors.strongText,
     textAlign: 'center',
     lineHeight: 36,
     marginBottom: 20,
@@ -95,7 +97,7 @@ const styles = StyleSheet.create({
   description: {
     fontSize: 21,
     fontWeight: 'bold',
-    color: '#000000',
+    color: colors.strongText,
     textAlign: 'center',
     lineHeight: 25,
   },

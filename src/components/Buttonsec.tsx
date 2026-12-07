@@ -1,11 +1,16 @@
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
-import { theme } from '../constants/theme';
+
+import type { AppTheme } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/useAppTheme';
 
 type ButtonsecProps = {
   onPress: () => void;
 };
 
 export default function Buttonsec({ onPress }: ButtonsecProps) {
+  const { theme } = useAppTheme();
+  const styles = createStyles(theme);
+
   return (
     <TouchableOpacity
       style={styles.button}
@@ -18,22 +23,23 @@ export default function Buttonsec({ onPress }: ButtonsecProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  button: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: theme.colors.buttonSecondary,
-    minHeight: theme.button.minHeight,
-    borderRadius: theme.button.borderRadius,
-    paddingVertical: theme.button.paddingVertical,
-    paddingHorizontal: theme.button.paddingHorizontal,
-  },
+const createStyles = (theme: AppTheme) =>
+  StyleSheet.create({
+    button: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: 8,
+      backgroundColor: theme.colors.buttonSecondary,
+      minHeight: theme.button.minHeight,
+      borderRadius: theme.button.borderRadius,
+      paddingVertical: theme.button.paddingVertical,
+      paddingHorizontal: theme.button.paddingHorizontal,
+    },
 
-  buttonText: {
-    fontSize: theme.button.fontSize,
-    fontWeight: theme.button.fontWeight,
-    color: theme.colors.buttonSecondaryText,
-  },
-});
+    buttonText: {
+      fontSize: theme.button.fontSize,
+      fontWeight: theme.button.fontWeight,
+      color: theme.colors.buttonSecondaryText,
+    },
+  });

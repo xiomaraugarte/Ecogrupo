@@ -1,4 +1,5 @@
-import { colors } from '@/constants/colors';
+import type { AppColors } from '@/constants/colors';
+import { useAppTheme } from '@/hooks/useAppTheme';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -18,6 +19,8 @@ interface CartItemListProps {
 }
 
 export default function CartItemList({ items, onRemoveItem, onQuantityChange }: CartItemListProps) {
+    const { colors } = useAppTheme();
+    const styles = createStyles(colors);
     return (
         <ScrollView contentContainerStyle={styles.listContent}>
             {items.map((item) => (
@@ -35,13 +38,13 @@ export default function CartItemList({ items, onRemoveItem, onQuantityChange }: 
                             onPress={() => onRemoveItem(item.id)}
                             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                         >
-                            <MaterialIcons name="delete-outline" size={26} color={colors.black} />
+                            <MaterialIcons name="delete-outline" size={26} color={colors.strongText} />
                         </TouchableOpacity>
 
                         <Text style={styles.quantityText}>{item.quantity}</Text>
 
                         <TouchableOpacity onPress={() => onQuantityChange(item.id, 1)}>
-                            <MaterialIcons name="add" size={26} color={colors.black} />
+                            <MaterialIcons name="add" size={26} color={colors.strongText} />
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -50,7 +53,7 @@ export default function CartItemList({ items, onRemoveItem, onQuantityChange }: 
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppColors) => StyleSheet.create({
     listContent: {
         paddingHorizontal: 20,
         gap: 16,
@@ -77,12 +80,12 @@ const styles = StyleSheet.create({
     itemPrice: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: colors.black,
+        color: colors.strongText,
     },
     itemPoints: {
         fontSize: 16,
         fontWeight: 'bold',
-        color: colors.black,
+        color: colors.strongText,
     },
     quantityContainer: {
         flexDirection: 'row',
@@ -96,6 +99,6 @@ const styles = StyleSheet.create({
     quantityText: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: colors.black,
+        color: colors.strongText,
     },
 });
