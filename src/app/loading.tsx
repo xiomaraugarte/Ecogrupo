@@ -1,4 +1,5 @@
 import type { AppColors } from '@/constants/colors';
+import { useShopping } from '@/context/ShoppingContext';
 import { useAppTheme } from '@/hooks/useAppTheme';
 import { Lemon_400Regular, useFonts } from "@expo-google-fonts/lemon";
 import { useRouter } from "expo-router";
@@ -9,12 +10,17 @@ export default function Loading() {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const router = useRouter();
+  const { lastOrder } = useShopping();
 
   const [fontsLoaded] = useFonts({
     Lemon: Lemon_400Regular,
   });
 
   useEffect(() => {
+    if (!lastOrder) {
+      router.replace('/cart');
+      return;
+    }
     if (!fontsLoaded) return;
 
     const timer = setTimeout(() => {
@@ -22,7 +28,7 @@ export default function Loading() {
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, [fontsLoaded]);
+  }, [fontsLoaded, lastOrder, router]);
 
   if (!fontsLoaded) {
     return null;

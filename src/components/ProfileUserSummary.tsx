@@ -1,6 +1,7 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { useProfile } from '@/context/ProfileContext';
+import { useRecycling } from '@/context/RecyclingContext';
 import type { AppTheme } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/useAppTheme';
 
@@ -8,6 +9,7 @@ export default function ProfileUserSummary() {
   const { theme } = useAppTheme();
   const styles = createStyles(theme);
   const { profile, avatar } = useProfile();
+  const { points, friends, isLoaded } = useRecycling();
 
   return (
     <View style={styles.container}>
@@ -29,8 +31,12 @@ export default function ProfileUserSummary() {
         </Text>
 
         <View style={styles.stats}>
-          <Text style={styles.statText}>4 amigos</Text>
-          <Text style={styles.statText}>5000 Puntos</Text>
+          <Text style={styles.statText}>
+            {isLoaded ? friends.length : '—'} {friends.length === 1 ? 'amigo' : 'amigos'}
+          </Text>
+          <Text style={styles.statText}>
+            {isLoaded ? points : '—'} {points === 1 ? 'punto' : 'puntos'}
+          </Text>
         </View>
       </View>
     </View>

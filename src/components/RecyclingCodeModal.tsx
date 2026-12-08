@@ -1,7 +1,8 @@
 import type { AppTheme } from '@/constants/theme';
+import { useRecycling } from '@/context/RecyclingContext';
 import { useAppTheme } from '@/hooks/useAppTheme';
 import { MaterialIcons } from "@expo/vector-icons";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Keyboard,
   Modal,
@@ -12,10 +13,13 @@ import {
   View,
 } from "react-native";
 
+type RecyclingState = ReturnType<typeof useRecycling>;
+export type RecyclingResult = Awaited<ReturnType<RecyclingState['registerRecycling']>>;
+
 type Props = {
   visible: boolean;
   onClose: () => void;
-  onAccept: () => void;
+  onAccept: (result: RecyclingResult) => void;
 };
 
 export default function RecyclingCodeModal({
@@ -25,20 +29,44 @@ export default function RecyclingCodeModal({
 }: Props) {
   const { theme, colors, isDark } = useAppTheme();
   const styles = createStyles(theme, isDark);
+  const { registerRecycling, isLoaded } = useRecycling();
   const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
-  const handleAccept = () => {
-    if (code.trim() === "") {
+  const handleAccept = async () => {
+    if (submittingRef.current) return;
+    if (!code.trim()) {
+      setError("Introduce un código de reciclaje.");
       return;
+    }
+
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    setError("");
+    let result: RecyclingResult;
+
+    try {
+      result = await registerRecycling(code);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo registrar el reciclaje.");
+      return;
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
     }
 
     Keyboard.dismiss();
     setCode("");
-    onAccept();
+    onAccept(result);
   };
 
   const handleClose = () => {
+    if (submittingRef.current) return;
+    Keyboard.dismiss();
     setCode("");
+    setError("");
     onClose();
   };
 
@@ -55,6 +83,8 @@ export default function RecyclingCodeModal({
             style={styles.closeButton}
             onPress={handleClose}
             accessibilityLabel="Cerrar"
+            accessibilityRole="button"
+            disabled={isSubmitting}
           >
             <MaterialIcons name="close" size={32} color={colors.text} />
           </Pressable>
@@ -68,16 +98,41 @@ export default function RecyclingCodeModal({
 
           <TextInput
             style={styles.input}
-            placeholder="Introduzca el código aquí"
+            placeholder="Ej.: ECO-25-ABC123"
             placeholderTextColor={colors.textMuted}
             keyboardAppearance={isDark ? "dark" : "light"}
             value={code}
-            onChangeText={setCode}
-            autoCapitalize="none"
+            onChangeText={value => {
+              setCode(value);
+              setError("");
+            }}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            editable={!isSubmitting}
+            accessibilityLabel="Código de reciclaje"
           />
 
-          <Pressable style={styles.acceptButton} onPress={handleAccept}>
-            <Text style={styles.acceptText}>Aceptar</Text>
+          {!!error && (
+            <Text style={styles.error} accessibilityLiveRegion="polite">
+              {error}
+            </Text>
+          )}
+
+          {!isLoaded && (
+            <Text style={styles.error} accessibilityLiveRegion="polite">
+              Los datos de reciclaje aún no están disponibles.
+            </Text>
+          )}
+
+          <Pressable
+            style={[styles.acceptButton, (isSubmitting || !isLoaded) && styles.disabled]}
+            onPress={handleAccept}
+            disabled={isSubmitting || !isLoaded}
+            accessibilityRole="button"
+          >
+            <Text style={styles.acceptText}>
+              {isSubmitting ? "Guardando..." : "Aceptar"}
+            </Text>
           </Pressable>
         </View>
       </View>
@@ -131,6 +186,14 @@ const createStyles = (theme: AppTheme, isDark: boolean) => {
       paddingHorizontal: 14,
       fontSize: 16,
       color: colors.text,
+    },
+    error: {
+      color: colors.danger,
+      fontSize: 14,
+      marginTop: 8,
+    },
+    disabled: {
+      opacity: 0.6,
     },
     acceptButton: {
       backgroundColor: theme.colors.buttonPrimary,

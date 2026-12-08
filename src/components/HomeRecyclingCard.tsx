@@ -11,7 +11,7 @@ import {
 import type { AppTheme } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/useAppTheme';
 
-import RecyclingCodeModal from './RecyclingCodeModal';
+import RecyclingCodeModal, { type RecyclingResult } from './RecyclingCodeModal';
 import RecyclingPointsModal from './RecyclingPointsModal';
 
 export default function HomeRecyclingCard() {
@@ -22,9 +22,16 @@ export default function HomeRecyclingCard() {
   const [codeModalVisible, setCodeModalVisible] = useState(false);
   const [pointsModalVisible, setPointsModalVisible] = useState(false);
 
-  const handleAccept = () => {
+  const handleAccept = (result: RecyclingResult) => {
     setCodeModalVisible(false);
-    router.push('/RecyclingSuccess');
+    router.push({
+      pathname: '/RecyclingSuccess',
+      params: {
+        points: String(result.points),
+        streak: String(result.streak),
+        activatedWeek: result.activatedWeek ? '1' : '0',
+      },
+    });
   };
 
   return (

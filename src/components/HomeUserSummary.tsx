@@ -1,12 +1,14 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useRecycling } from '@/context/RecyclingContext';
 import type { AppColors } from '@/constants/colors';
 import { useAppTheme } from '@/hooks/useAppTheme';
 
 export default function HomeUserSummary() {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
+  const { points, streak, isLoaded } = useRecycling();
 
   return (
     <View style={styles.container}>
@@ -18,7 +20,7 @@ export default function HomeUserSummary() {
         />
 
         <Text style={styles.streak}>
-          12 semanas de racha
+          {isLoaded ? streak : '—'} {streak === 1 ? 'semana' : 'semanas'} de racha
         </Text>
       </View>
 
@@ -30,7 +32,7 @@ export default function HomeUserSummary() {
         />
 
         <Text style={styles.points}>
-          30 puntos
+          {isLoaded ? points : '—'} {points === 1 ? 'punto' : 'puntos'}
         </Text>
       </View>
     </View>

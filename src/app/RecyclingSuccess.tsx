@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -13,20 +13,38 @@ export default function RecyclingSuccess() {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const router = useRouter();
+  const params = useLocalSearchParams<{
+    points?: string;
+    streak?: string;
+    activatedWeek?: string;
+  }>();
+  const points = Number(params.points);
+  const streak = Number(params.streak);
+  const hasPoints = Number.isSafeInteger(points) && points > 0;
+  const showStreak = hasPoints && params.activatedWeek === '1' &&
+    Number.isSafeInteger(streak) && streak > 0;
 
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Lemon: Lemon_400Regular,
   });
 
   useEffect(() => {
+    if (!fontsLoaded && !fontError) return;
+
     const timer = setTimeout(() => {
-      router.back();
+      if (showStreak) {
+        router.replace({ pathname: '/StreakSuccess', params: { streak: String(streak) } });
+      } else if (router.canGoBack()) {
+        router.back();
+      } else {
+        router.replace('/(tabs)/Home');
+      }
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, [router]);
+  }, [router, fontsLoaded, fontError, showStreak, streak]);
 
-  if (!fontsLoaded) {
+  if (!fontsLoaded && !fontError) {
     return null;
   }
 
@@ -39,9 +57,11 @@ export default function RecyclingSuccess() {
           resizeMode="contain"
         />
 
-        <Text style={styles.title}>¡Reciclaje{" \n"}completado!</Text>
+        <Text style={[styles.title, !fontsLoaded && { fontFamily: undefined }]}>¡Reciclaje{" \n"}completado!</Text>
 
-        <Text style={styles.points}>¡Ganó 25 puntos!</Text>
+        <Text style={styles.points}>
+          {hasPoints ? `¡Ganaste ${points} ${points === 1 ? 'punto' : 'puntos'}!` : 'Consulta tu saldo en Inicio.'}
+        </Text>
       </View>
     </SafeAreaView>
   );

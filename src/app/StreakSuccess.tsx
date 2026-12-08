@@ -1,13 +1,14 @@
 import type { AppColors } from '@/constants/colors';
+import { useRecycling } from '@/context/RecyclingContext';
 import { useAppTheme } from '@/hooks/useAppTheme';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import {
-    Animated,
-    Image,
-    StyleSheet,
-    Text,
-    View,
+  Animated,
+  Image,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -15,6 +16,11 @@ export default function StreakSuccess() {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const router = useRouter();
+  const { streak: currentStreak } = useRecycling();
+  const { streak } = useLocalSearchParams<{ streak?: string }>();
+  const receivedStreak = Number(streak);
+  const displayedStreak = Number.isSafeInteger(receivedStreak) && receivedStreak > 0
+    ? receivedStreak : currentStreak;
   const scale = useRef(new Animated.Value(0.5)).current;
   const opacity = useRef(new Animated.Value(0)).current;
 
@@ -34,7 +40,8 @@ export default function StreakSuccess() {
     ]).start();
 
     const timer = setTimeout(() => {
-      router.back();
+      if (router.canGoBack()) router.back();
+      else router.replace('/(tabs)/Home');
     }, 2000);
 
     return () => clearTimeout(timer);
@@ -61,7 +68,7 @@ export default function StreakSuccess() {
         </Text>
 
         <Text style={styles.description}>
-          ¡Llevas 12 Semanas de{'\n'}Racha!
+          ¡Llevas {displayedStreak} {displayedStreak === 1 ? 'semana' : 'semanas'} de{'\n'}racha!
         </Text>
       </View>
     </SafeAreaView>
