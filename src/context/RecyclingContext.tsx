@@ -1,30 +1,29 @@
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { AppState } from "react-native";
 
 import {
-    createContext,
-    useContext,
-    useEffect,
-    useRef,
-    useState,
-    type ReactNode,
-} from 'react';
-import { AppState } from 'react-native';
+  INITIAL_USER,
+  getTodayDate,
+  loadFriends,
+  loadPointsLog,
+  savePointsLog,
+  type Friend,
+  type PointsEntry,
+} from "@/storage/data";
 
 import {
-    INITIAL_USER,
-    getTodayDate,
-    loadFriends,
-    loadPointsLog,
-    savePointsLog,
-    type Friend,
-    type PointsEntry,
-} from '@/storage/data';
-
-import {
-    calculateBalance,
-    calculateStreak,
-    parseRecyclingCode,
-    type RecyclingWeek,
-} from '@/storage/recycling';
+  calculateBalance,
+  calculateStreak,
+  parseRecyclingCode,
+  type RecyclingWeek,
+} from "@/storage/recycling";
 
 type RecyclingResult = {
   points: number;
@@ -48,7 +47,7 @@ const RecyclingContext = createContext<RecyclingContextType | null>(null);
 const userId = INITIAL_USER.id;
 
 function getUserEntries(entries: PointsEntry[]) {
-  return entries.filter(entry => entry.userId === userId);
+  return entries.filter((entry) => entry.userId === userId);
 }
 
 export function RecyclingProvider({ children }: { children: ReactNode }) {
@@ -62,8 +61,10 @@ export function RecyclingProvider({ children }: { children: ReactNode }) {
 
   const userEntries = getUserEntries(entries);
   const points = calculateBalance(userEntries);
-  const { streak, weeks, recycledThisWeek } =
-    calculateStreak(userEntries, today);
+  const { streak, weeks, recycledThisWeek } = calculateStreak(
+    userEntries,
+    today,
+  );
 
   const refreshFriends = async () => {
     setFriends(await loadFriends());
@@ -86,7 +87,7 @@ export function RecyclingProvider({ children }: { children: ReactNode }) {
         setFriends(savedFriends);
         setIsLoaded(true);
       } catch (error) {
-        console.error('Error loading recycling data:', error);
+        console.error("Error loading recycling data:", error);
       }
     };
 
@@ -95,8 +96,8 @@ export function RecyclingProvider({ children }: { children: ReactNode }) {
     const refreshDate = () => setToday(getTodayDate());
     const timer = setInterval(refreshDate, 60000);
 
-    const subscription = AppState.addEventListener('change', state => {
-      if (state === 'active') refreshDate();
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") refreshDate();
     });
 
     return () => {
@@ -108,11 +109,11 @@ export function RecyclingProvider({ children }: { children: ReactNode }) {
 
   const beginOperation = () => {
     if (!isLoaded) {
-      throw new Error('No se pudieron cargar tus datos. Inténtalo nuevamente.');
+      throw new Error("No se pudieron cargar tus datos. Inténtalo nuevamente.");
     }
 
     if (busyRef.current) {
-      throw new Error('Hay una operación en proceso.');
+      throw new Error("Hay una operación en proceso.");
     }
 
     busyRef.current = true;
@@ -132,13 +133,13 @@ export function RecyclingProvider({ children }: { children: ReactNode }) {
       const currentEntries = entriesRef.current;
       const date = getTodayDate();
 
-      if (currentEntries.some(entry => entry.id === code.id)) {
-        throw new Error('Este código ya fue registrado.');
+      if (currentEntries.some((entry) => entry.id === code.id)) {
+        throw new Error("Este código ya fue registrado.");
       }
 
       const previousStats = calculateStreak(
         getUserEntries(currentEntries),
-        date
+        date,
       );
 
       const newEntry: PointsEntry = {
@@ -170,14 +171,14 @@ export function RecyclingProvider({ children }: { children: ReactNode }) {
 
     try {
       if (!Number.isSafeInteger(amount) || amount < 0) {
-        throw new Error('Cantidad de puntos inválida.');
+        throw new Error("Cantidad de puntos inválida.");
       }
 
       const currentEntries = entriesRef.current;
       const balance = calculateBalance(getUserEntries(currentEntries));
 
       if (amount > balance) {
-        throw new Error('No tienes suficientes puntos para este canje.');
+        throw new Error("No tienes suficientes puntos para este canje.");
       }
 
       if (amount === 0) return;
@@ -218,7 +219,7 @@ export function useRecycling() {
   const context = useContext(RecyclingContext);
 
   if (!context) {
-    throw new Error('useRecycling must be used within RecyclingProvider');
+    throw new Error("useRecycling must be used within RecyclingProvider");
   }
 
   return context;

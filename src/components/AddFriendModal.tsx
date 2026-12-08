@@ -12,6 +12,7 @@ import {
     View,
 } from "react-native";
 
+import { useRecycling } from "@/context/RecyclingContext";
 import { useAppTheme } from "@/hooks/useAppTheme";
 import { loadFriends, saveFriends, type Friend } from "@/storage/data";
 import { createStyles } from "./EditProfileModal.styles";
@@ -24,6 +25,7 @@ interface Props {
 export default function AddFriendModal({ visible, onClose }: Props) {
   const { theme } = useAppTheme();
   const styles = createStyles(theme);
+  const { refreshFriends } = useRecycling();
 
   const [friendName, setFriendName] = useState("");
   const [isSaving, setIsSaving] = useState(false);
@@ -70,6 +72,7 @@ export default function AddFriendModal({ visible, onClose }: Props) {
       };
 
       await saveFriends([...currentFriends, newFriend]);
+      await refreshFriends();
       Alert.alert(
         "¡Amigo añadido!",
         `${trimmedName} ha sido agregado a tu grupo en EcoGrupo.`,
