@@ -1,54 +1,46 @@
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { StyleSheet, Text, View } from 'react-native';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { useRouter } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import type { AppColors } from '@/constants/colors';
-import { useAppTheme } from '@/hooks/useAppTheme';
+import type { AppColors } from "@/constants/colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function HomeProductCard() {
+  const router = useRouter();
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>
-        Mira todo lo que puedes comprar!
-      </Text>
+      <Text style={styles.heading}>Mira todo lo que puedes comprar!</Text>
 
       <View style={styles.content}>
         <View style={styles.imagePlaceholder}>
-          <MaterialIcons
-            name="eco"
-            size={65}
-            color={colors.homePoints}
-          />
+          <MaterialIcons name="eco" size={65} color={colors.homePoints} />
         </View>
 
         <View style={styles.details}>
-          <Text style={styles.name}>
-            Pimentón
-          </Text>
+          <Text style={styles.name}>Pimentón</Text>
 
-          <Text style={styles.description}>
-            Bolsa de 1kg
-          </Text>
+          <Text style={styles.description}>Bolsa de 1kg</Text>
 
           <View style={styles.prices}>
-            <Text style={styles.price}>
-              35 Puntos
-            </Text>
+            <Text style={styles.price}>35 Puntos</Text>
 
             <View style={styles.divider} />
 
-            <Text style={styles.price}>
-              Bs 14
-            </Text>
+            <Text style={styles.price}>Bs 14</Text>
           </View>
 
-          <View style={styles.button}>
-            <Text style={styles.buttonText}>
-              Ver tienda
-            </Text>
-          </View>
+          <Pressable
+            style={({ pressed }) => [
+              styles.button,
+              pressed && styles.buttonPressed,
+            ]}
+            onPress={() => router.push("/(tabs)/shopping")}
+          >
+            <Text style={styles.buttonText}>Ver tienda</Text>
+          </Pressable>
         </View>
       </View>
     </View>
@@ -66,12 +58,12 @@ const createStyles = (colors: AppColors) =>
 
     heading: {
       fontSize: 19,
-      fontWeight: 'bold',
+      fontWeight: "bold",
       color: colors.homeText,
     },
 
     content: {
-      flexDirection: 'row',
+      flexDirection: "row",
       gap: 12,
     },
 
@@ -81,20 +73,20 @@ const createStyles = (colors: AppColors) =>
       minHeight: 110,
       backgroundColor: colors.homeProductImage,
       borderRadius: 18,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
     },
 
     details: {
       flex: 1.25,
       minWidth: 0,
-      justifyContent: 'space-between',
+      justifyContent: "space-between",
       gap: 3,
     },
 
     name: {
       fontSize: 15,
-      fontWeight: 'bold',
+      fontWeight: "bold",
       color: colors.homeText,
     },
 
@@ -104,15 +96,15 @@ const createStyles = (colors: AppColors) =>
     },
 
     prices: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       gap: 4,
     },
 
     price: {
       fontSize: 13,
-      fontWeight: 'bold',
+      fontWeight: "bold",
       color: colors.homeText,
     },
 
@@ -126,13 +118,17 @@ const createStyles = (colors: AppColors) =>
       backgroundColor: colors.homeProductButton,
       borderRadius: 16,
       paddingVertical: 12,
-      alignItems: 'center',
+      alignItems: "center",
       marginTop: 5,
+    },
+
+    buttonPressed: {
+      opacity: 0.75,
     },
 
     buttonText: {
       color: colors.buttonPrimaryText,
       fontSize: 16,
-      fontWeight: 'bold',
+      fontWeight: "bold",
     },
   });

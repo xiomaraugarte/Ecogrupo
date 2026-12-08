@@ -1,29 +1,16 @@
 import { MaterialIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import type { AppColors } from "@/constants/colors";
 import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function HomeImpactStats() {
-  const router = useRouter();
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
 
-  const mostrarError = () => {
-    router.push("/error");
-  };
-
   return (
     <View style={styles.container}>
-      <Pressable
-        style={({ pressed }) => [
-          styles.card,
-          styles.userCard,
-          pressed && styles.pressed,
-        ]}
-        onPress={mostrarError}
-      >
+      <View style={[styles.card, styles.userCard]}>
         <Text style={styles.title}>
           Tu impacto sí
           {"\n"}cuenta
@@ -46,27 +33,16 @@ export default function HomeImpactStats() {
         </View>
 
         <View style={styles.stat}>
-          <MaterialIcons
-            name="eco"
-            size={32}
-            color={colors.impactText}
-          />
+          <MaterialIcons name="eco" size={32} color={colors.impactText} />
 
           <View style={styles.statText}>
             <Text style={styles.number}>0,50 kg</Text>
             <Text style={styles.description}>de CO2 evitados</Text>
           </View>
         </View>
-      </Pressable>
+      </View>
 
-      <Pressable
-        style={({ pressed }) => [
-          styles.card,
-          styles.groupCard,
-          pressed && styles.pressed,
-        ]}
-        onPress={mostrarError}
-      >
+      <View style={[styles.card, styles.groupCard]}>
         <Text style={styles.title}>
           Impacto de
           {"\n"}Ecogrupo
@@ -89,18 +65,14 @@ export default function HomeImpactStats() {
         </View>
 
         <View style={styles.stat}>
-          <MaterialIcons
-            name="eco"
-            size={32}
-            color={colors.impactText}
-          />
+          <MaterialIcons name="eco" size={32} color={colors.impactText} />
 
           <View style={styles.statText}>
             <Text style={styles.number}>40,253 kg</Text>
             <Text style={styles.description}>de CO2 evitados</Text>
           </View>
         </View>
-      </Pressable>
+      </View>
     </View>
   );
 }
@@ -126,10 +98,6 @@ const createStyles = (colors: AppColors) =>
 
     groupCard: {
       backgroundColor: colors.impactGroupCard,
-    },
-
-    pressed: {
-      opacity: 0.7,
     },
 
     title: {

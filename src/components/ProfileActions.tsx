@@ -1,17 +1,19 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import type { AppTheme } from '@/constants/theme';
-import { useProfile } from '@/context/ProfileContext';
-import { useAppTheme } from '@/hooks/useAppTheme';
+import type { AppTheme } from "@/constants/theme";
+import { useProfile } from "@/context/ProfileContext";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
-import EditProfileModal from './EditProfileModal';
+import AddFriendModal from "./AddFriendModal";
+import EditProfileModal from "./EditProfileModal";
 
 export default function ProfileActions() {
   const { theme } = useAppTheme();
   const styles = createStyles(theme);
 
   const [editVisible, setEditVisible] = useState(false);
+  const [addFriendVisible, setAddFriendVisible] = useState(false);
   const { isLoaded } = useProfile();
 
   return (
@@ -30,6 +32,8 @@ export default function ProfileActions() {
 
         <Pressable
           style={[styles.button, styles.secondaryButton]}
+          onPress={() => setAddFriendVisible(true)}
+          disabled={!isLoaded}
           accessibilityRole="button"
         >
           <Text style={[styles.buttonText, styles.secondaryText]}>
@@ -42,6 +46,11 @@ export default function ProfileActions() {
         visible={editVisible}
         onClose={() => setEditVisible(false)}
       />
+
+      <AddFriendModal
+        visible={addFriendVisible}
+        onClose={() => setAddFriendVisible(false)}
+      />
     </>
   );
 }
@@ -49,8 +58,8 @@ export default function ProfileActions() {
 const createStyles = (theme: AppTheme) =>
   StyleSheet.create({
     container: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      justifyContent: "space-between",
       gap: theme.spacing.sm,
     },
 
@@ -60,8 +69,8 @@ const createStyles = (theme: AppTheme) =>
       borderRadius: theme.button.borderRadius,
       paddingVertical: theme.button.paddingVertical,
       paddingHorizontal: theme.spacing.sm,
-      justifyContent: 'center',
-      alignItems: 'center',
+      justifyContent: "center",
+      alignItems: "center",
     },
 
     primaryButton: {
@@ -75,7 +84,7 @@ const createStyles = (theme: AppTheme) =>
     buttonText: {
       fontSize: theme.button.fontSize,
       fontWeight: theme.button.fontWeight,
-      textAlign: 'center',
+      textAlign: "center",
     },
 
     primaryText: {
