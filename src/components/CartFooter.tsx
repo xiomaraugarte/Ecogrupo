@@ -1,7 +1,10 @@
 import type { AppTheme } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/useAppTheme';
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useRef } from 'react';
+import { useRecycling } from '@/context/RecyclingContext';
+import { useShopping } from '@/context/ShoppingContext';
+import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 interface CartFooterProps {
   totalBs: number;
@@ -15,6 +18,27 @@ export default function CartFooter({
   const { theme } = useAppTheme();
   const styles = createStyles(theme);
   const router = useRouter();
+  const { points, isLoaded } = useRecycling();
+  const { confirmOrder, isCheckingOut } = useShopping();
+  const submittingRef = useRef(false);
+  const insufficient = isLoaded && totalPoints > points;
+
+  const handlePay = async () => {
+    if (submittingRef.current || isCheckingOut) return;
+    submittingRef.current = true;
+
+    try {
+      await confirmOrder();
+      router.replace('/loading');
+    } catch (error) {
+      Alert.alert(
+        'No se pudo confirmar el pedido',
+        error instanceof Error ? error.message : 'Inténtalo nuevamente.'
+      );
+    } finally {
+      submittingRef.current = false;
+    }
+  };
 
   return (
     <View style={styles.footer}>
@@ -27,13 +51,26 @@ export default function CartFooter({
         {totalPoints} Puntos
       </Text>
 
+      <Text style={styles.balanceText}>
+        {isLoaded ? `Saldo disponible: ${points} puntos` : 'Cargando saldo...'}
+      </Text>
+      {insufficient && (
+        <Text style={styles.errorText}>
+          Te faltan {totalPoints - points} puntos para este canje.
+        </Text>
+      )}
+
       <TouchableOpacity
-        style={styles.payButton}
-        onPress={() => router.push('/loading')}
+        style={[styles.payButton, (!isLoaded || isCheckingOut) && styles.disabledButton]}
+        onPress={handlePay}
+        disabled={!isLoaded || isCheckingOut}
+        accessibilityState={{ disabled: !isLoaded || isCheckingOut }}
         activeOpacity={0.8}
         accessibilityRole="button"
       >
-        <Text style={styles.payButtonText}>Pagar</Text>
+        <Text style={styles.payButtonText}>
+          {isCheckingOut ? 'Confirmando...' : 'Pagar'}
+        </Text>
       </TouchableOpacity>
     </View>
   );
@@ -72,6 +109,21 @@ const createStyles = (theme: AppTheme) => StyleSheet.create({
     marginBottom: 16,
   },
 
+  balanceText: {
+    color: theme.colors.text,
+    fontSize: theme.text.small,
+    textAlign: 'right',
+    marginBottom: 8,
+  },
+  errorText: {
+    color: theme.colors.danger,
+    fontSize: theme.text.small,
+    marginBottom: 8,
+    textAlign: 'right',
+  },
+  disabledButton: {
+    opacity: 0.6,
+  },
   payButton: {
     backgroundColor: theme.colors.buttonPrimary,
     minHeight: theme.button.minHeight,

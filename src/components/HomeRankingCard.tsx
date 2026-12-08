@@ -2,6 +2,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useRecycling } from '@/context/RecyclingContext';
 import type { AppTheme } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/useAppTheme';
 
@@ -9,22 +10,26 @@ export default function HomeRankingCard() {
   const router = useRouter();
   const { theme, colors } = useAppTheme();
   const styles = createStyles(theme);
+  const { recycledThisWeek, isLoaded } = useRecycling();
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>
-        Sigue subiendo en el ranking!
+        ¡Cumple tu objetivo semanal!
       </Text>
 
       <View style={styles.content}>
         <View style={styles.information}>
           <Text style={styles.description}>
-            Te falta 1 semana para llegar
-            {'\n'}al puesto #2.
+            {!isLoaded
+              ? 'Cargando actividad...'
+              : recycledThisWeek
+                ? '¡Ya reciclaste esta semana!'
+                : 'Recicla esta semana para completar tu objetivo.'}
           </Text>
 
           <View style={styles.progressBackground}>
-            <View style={styles.progress} />
+            <View style={[styles.progress, { width: isLoaded && recycledThisWeek ? '100%' : '0%' }]} />
           </View>
 
           <Pressable
@@ -94,7 +99,6 @@ const createStyles = (theme: AppTheme) => {
     },
 
     progress: {
-      width: '85%',
       height: '100%',
       backgroundColor: colors.rankingProgress,
       borderRadius: 20,

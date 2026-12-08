@@ -1,93 +1,52 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { useProfile } from '@/context/ProfileContext';
+import { useRecycling } from '@/context/RecyclingContext';
 import type { AppTheme } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/useAppTheme';
-
-const ranking = [
-  {
-    id: '1',
-    name: 'Tefy',
-    weeks: '20 Semanas',
-    position: '1',
-    medal: require('../../assets/images/primero.png'),
-    avatar: require('../../assets/images/azafata.png'),
-  },
-  {
-    id: '2',
-    name: 'Ana',
-    weeks: '13 Semanas',
-    position: '2',
-    medal: require('../../assets/images/segundo.png'),
-    avatar: require('../../assets/images/mucama.png'),
-  },
-  {
-    id: '3',
-    name: 'Tú',
-    weeks: '12 Semanas',
-    position: '3',
-    medal: require('../../assets/images/tercero.png'),
-    avatar: require('../../assets/images/foto_Xiomaro.png'),
-  },
-  {
-    id: '4',
-    name: 'Ramón',
-    weeks: '2 Semanas',
-    position: '4',
-    medal: undefined,
-    avatar: require('../../assets/images/graduado.png'),
-  },
-];
 
 export default function ProfileRanking() {
   const { theme } = useAppTheme();
   const styles = createStyles(theme);
   const { avatar } = useProfile();
+  const { streak, friends, isLoaded } = useRecycling();
 
   return (
     <View style={styles.container}>
-      <Text style={styles.subtitle}>
-        Compite con tus amigos!
-      </Text>
-
+      <Text style={styles.subtitle}>¡Compite con tus amigos!</Text>
       <Text style={styles.title}>Ranking</Text>
 
       <View style={styles.list}>
-        {ranking.map((person) => (
-          <View
-            key={person.id}
-            style={[
-              styles.row,
-              person.position === '3' && styles.currentUser,
-            ]}
-          >
+        <View style={[styles.row, styles.currentUser]}>
+          <View style={styles.medalContainer}>
+            <MaterialIcons name="local-fire-department" size={32} color={theme.colors.text} />
+          </View>
+          <Image source={avatar} style={styles.avatar} resizeMode="cover" />
+          <Text style={styles.name}>Tú</Text>
+          <Text style={styles.weeks}>
+            {isLoaded ? `${streak} ${streak === 1 ? 'semana' : 'semanas'}` : 'Cargando...'}
+          </Text>
+        </View>
+
+        {isLoaded && friends.map(friend => (
+          <View key={friend.id} style={styles.row}>
             <View style={styles.medalContainer}>
-              {person.position !== '4' ? (
-                <Image
-                  source={person.medal}
-                  style={styles.medal}
-                  resizeMode="contain"
-                />
-              ) : (
-                <Text style={styles.position}>4</Text>
-              )}
+              <MaterialIcons name="person" size={32} color={theme.colors.text} />
             </View>
-
-            <Image
-              source={
-                person.position === '3'
-                  ? avatar
-                  : person.avatar
-              }
-              style={styles.avatar}
-              resizeMode="cover"
-            />
-
-            <Text style={styles.name}>{person.name}</Text>
-            <Text style={styles.weeks}>{person.weeks}</Text>
+            <Text style={styles.name} numberOfLines={2}>{friend.name}</Text>
+            <Text style={styles.weeks}>Sin datos de racha</Text>
           </View>
         ))}
       </View>
+
+      <Text style={styles.emptyMessage}>
+        {!isLoaded
+          ? 'Cargando actividad...'
+          : friends.length === 0
+            ? 'Aún no tienes amigos registrados. Tu posición estará disponible cuando existan datos para comparar.'
+            : 'Las posiciones estarán disponibles cuando existan datos de racha de tus amigos.'}
+      </Text>
     </View>
   );
 }
@@ -143,17 +102,6 @@ const createStyles = (theme: AppTheme) => StyleSheet.create({
     justifyContent: 'center',
   },
 
-  medal: {
-    width: 55,
-    height: 55,
-  },
-
-  position: {
-    fontSize: theme.text.display,
-    fontWeight: '900',
-    color: theme.colors.text,
-  },
-
   avatar: {
     width: 60,
     height: 56.74,
@@ -165,6 +113,12 @@ const createStyles = (theme: AppTheme) => StyleSheet.create({
     flex: 1,
     fontSize: theme.text.small,
     color: theme.colors.text,
+  },
+
+  emptyMessage: {
+    fontSize: theme.text.small,
+    color: theme.colors.text,
+    marginTop: theme.spacing.xs,
   },
 
   weeks: {

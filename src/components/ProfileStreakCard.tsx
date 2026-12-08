@@ -3,22 +3,16 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useRecycling } from '@/context/RecyclingContext';
 import type { AppTheme } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/useAppTheme';
-import RecyclingCodeModal from './RecyclingCodeModal';
-
-const weeks = [
-  { label: 'S9', completed: true },
-  { label: 'S10', completed: true },
-  { label: 'S11', completed: true },
-  { label: 'S12', completed: true },
-  { label: 'S13', completed: false },
-];
+import RecyclingCodeModal, { type RecyclingResult } from './RecyclingCodeModal';
 
 export default function ProfileStreakCard() {
   const { theme } = useAppTheme();
   const styles = createStyles(theme);
   const router = useRouter();
+  const { streak, weeks, recycledThisWeek, isLoaded } = useRecycling();
 
   const [codeModalVisible, setCodeModalVisible] = useState(false);
 
@@ -26,17 +20,26 @@ export default function ProfileStreakCard() {
     setCodeModalVisible(true);
   };
 
-  const handleAccept = () => {
+  const handleAccept = (result: RecyclingResult) => {
     setCodeModalVisible(false);
-    router.push('/RecyclingSuccess');
+    router.push({
+      pathname: '/RecyclingSuccess',
+      params: {
+        points: String(result.points),
+        streak: String(result.streak),
+        activatedWeek: result.activatedWeek ? '1' : '0',
+      },
+    });
   };
 
   return (
     <>
       <View style={styles.card}>
-        <Text style={styles.number}>12</Text>
+        <Text style={styles.number}>{isLoaded ? streak : '—'}</Text>
 
-        <Text style={styles.title}>Semanas de racha</Text>
+        <Text style={styles.title}>
+          {streak === 1 ? 'Semana de racha' : 'Semanas de racha'}
+        </Text>
 
         <Image
           source={require('../../assets/images/rachi.png')}
@@ -70,7 +73,13 @@ export default function ProfileStreakCard() {
         </View>
 
         <Text style={styles.message}>
-          ¡Recicla esta semana y mantén viva tu racha!
+          {!isLoaded
+            ? 'Cargando tus datos...'
+            : recycledThisWeek
+              ? '¡Ya reciclaste esta semana!'
+              : streak > 0
+                ? '¡Recicla esta semana y mantén viva tu racha!'
+                : '¡Registra tu reciclaje y empieza tu racha!'}
         </Text>
 
         <Pressable

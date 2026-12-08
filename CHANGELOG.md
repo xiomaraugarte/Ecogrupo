@@ -3,6 +3,76 @@
 Registro de las actualizaciones y mejoras realizadas
 en la aplicación Ecogrupo.
 
+## [1.5.1] — PATCH
+
+### Correcciones y mejoras
+
+- Corrección del sistema de registro de reciclaje mediante la validación de códigos y el almacenamiento local de los registros.
+- Incorporación de una validación que impide registrar códigos duplicados.
+- Corrección del cálculo de puntos y semanas de racha a partir de los registros realizados por el usuario.
+- Centralización de los datos de reciclaje mediante `RecyclingContext`, garantizando la sincronización de los puntos entre Inicio, Perfil y Tienda.
+- Persistencia del historial de reciclaje y canjes mediante AsyncStorage.
+- Eliminación de valores ficticios de puntos, semanas de racha, amigos y posiciones del ranking.
+- Actualización dinámica del calendario semanal de reciclaje.
+- Corrección de las pantallas de éxito para mostrar los puntos y las semanas de racha realmente obtenidos.
+- Corrección del indicador de progreso semanal en Inicio.
+- Visualización del saldo disponible en la Tienda y Hogar sostenible.
+- Validación del saldo antes de confirmar un canje.
+- Descuento de los puntos correspondientes a los productos seleccionados, evitando descuentos duplicados.
+- Corrección del resumen de compra para mostrar los productos realmente seleccionados.
+- Conservación de la compatibilidad con el modo claro y oscuro.
+
+### Validación de códigos
+
+Se implementó una validación local mediante el formato `ECO-25-ABC123`, donde:
+
+- `ECO` identifica el código de reciclaje.
+- `25` representa la cantidad de puntos obtenidos.
+- `ABC123` corresponde al identificador único del registro.
+
+Los códigos con formatos incorrectos o identificadores previamente registrados son rechazados.
+
+La racha se calcula por semanas consecutivas, de lunes a domingo. Registrar varios reciclajes durante una misma semana incrementa los puntos, pero no incrementa nuevamente la racha.
+
+### Pruebas realizadas
+
+- 42 comprobaciones funcionales en Android.
+- 10 comprobaciones automatizadas de la lógica de reciclaje.
+- Verificación de TypeScript sin errores.
+- Comprobación de persistencia de puntos y registros.
+- Validación de códigos incorrectos y duplicados.
+- Comprobación de rachas consecutivas, pérdida de racha por inactividad y transición entre años.
+- Verificación de la sincronización del saldo entre Inicio, Perfil y Tienda.
+- Pruebas de canjes con saldo suficiente e insuficiente.
+- Verificación de que las compras de productos sin costo en puntos no afectan el saldo.
+- Comprobación de que todos los archivos TypeScript y TSX del directorio `src` tienen menos de 250 líneas.
+- Pruebas visuales y funcionales en modo claro y oscuro.
+
+### Alcances y limitaciones
+
+La validación de códigos y las compras funcionan mediante una simulación local, debido a que la aplicación todavía no cuenta con una conexión a máquinas recicladoras, un servidor de usuarios ni un sistema de pagos real.
+
+Los registros de reciclaje y el saldo de puntos se almacenan localmente mediante AsyncStorage. El resumen del último pedido se conserva durante la sesión actual.
+
+### Issue
+
+[#71 — Registrar reciclaje suma puntos y racha reales](https://github.com/xiomaraugarte/Ecogrupo/issues/71)
+
+### Justificación
+
+Se incrementó la versión PATCH debido a la corrección de funcionalidades existentes relacionadas con el registro de reciclaje, la acumulación de puntos, el cálculo de rachas y el canje de productos. Estas correcciones permiten que las funcionalidades operen de acuerdo con su propósito original, reemplazando los valores ficticios por datos generados a partir de las interacciones del usuario, sin introducir cambios incompatibles con la versión anterior.
+
+### Build
+
+- Versión: 1.5.1
+- VersionCode: 9
+- Plataforma: Android
+- Formato: AAB
+- Perfil: Production
+- Commit: 5ec70be
+
+https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/22a10a55-de09-436c-8773-de83636f3a0f
+
 ## [1.5.0] — MINOR
 
 ### Nuevas funcionalidades

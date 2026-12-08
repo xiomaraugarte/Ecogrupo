@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import { useRecycling } from '@/context/RecyclingContext';
 import { useShopping } from '@/context/ShoppingContext';
 
 export default function ShoppingHeader() {
@@ -18,6 +19,7 @@ export default function ShoppingHeader() {
   const styles = createStyles(colors);
   const router = useRouter();
   const { totalProducts } = useShopping();
+  const { points, isLoaded } = useRecycling();
 
   const openCart = () => {
     if (totalProducts === 0) {
@@ -40,6 +42,10 @@ export default function ShoppingHeader() {
         style={styles.logo}
         resizeMode="contain"
       />
+
+      <Text style={styles.balance}>
+        {isLoaded ? `Saldo disponible: ${points} puntos` : 'Cargando saldo...'}
+      </Text>
 
       <View style={styles.titleRow}>
         <Text style={styles.title}>
@@ -72,6 +78,13 @@ const createStyles = (colors: AppColors) => StyleSheet.create({
     height: 53,
     alignSelf: 'center',
     marginBottom: 28,
+  },
+  balance: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: colors.homePoints,
+    textAlign: 'center',
+    marginBottom: 8,
   },
   titleRow: {
     minHeight: 66,
