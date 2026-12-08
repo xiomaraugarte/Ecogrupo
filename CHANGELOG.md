@@ -43,7 +43,14 @@ Se incrementó la versión MINOR debido a la incorporación de una nueva funcion
 
 ### Build
 
-Pendiente de generación.
+- Versión: 1.5.0
+- VersionCode: 8
+- Plataforma: Android
+- Formato: AAB
+- Perfil: Production
+- Commit: 68fb0db
+
+https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/8f5c5553-0ff5-4743-953d-4700f5f49fe7
 
 ## [1.4.0] — MINOR
 
