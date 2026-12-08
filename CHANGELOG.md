@@ -64,7 +64,14 @@ Se incrementó la versión PATCH debido a la corrección de funcionalidades exis
 
 ### Build
 
-Pendiente de generación.
+- Versión: 1.5.1
+- VersionCode: 9
+- Plataforma: Android
+- Formato: AAB
+- Perfil: Production
+- Commit: 5ec70be
+
+https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/22a10a55-de09-436c-8773-de83636f3a0f
 
 ## [1.5.0] — MINOR
 
