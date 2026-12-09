@@ -72,11 +72,17 @@ Las relaciones de contraste calculadas corresponden a las combinaciones de color
 ### Build
 
 - Versión: 1.5.4
-- VersionCode: Pendiente de confirmación.
-- Plataforma: Android.
-- Formato: AAB.
-- Perfil: Production.
-- Estado: Pendiente de compilación.
+- VersionCode: 12
+- Plataforma: Android
+- Formato: AAB
+- Perfil: Production
+- Estado: Succeeded
+- Commit: `de204c5`
+- Fecha de compilación: 09/12/2026
+
+[Ver build en Expo](https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/c1f9de0b-e668-4748-aa7f-95e7f4b7487b)
+
+[Descargar AAB](https://expo.dev/artifacts/eas/0kTmYWOnE3CwuUpZIgcazHrRjEnrImV4ElFxIo5v3wY.aab)
 
 ## [1.5.3] — PATCH
 
