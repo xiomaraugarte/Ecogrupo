@@ -1,6 +1,6 @@
-import { StyleSheet, Text, TextInput, View } from "react-native";
 import type { AppColors } from "@/constants/colors";
 import { useAppTheme } from "@/hooks/useAppTheme";
+import { StyleSheet, Text, TextInput, View } from "react-native";
 
 type RegisterFormProps = {
   nombre: string;
@@ -40,9 +40,10 @@ export default function RegisterForm({
           autoCapitalize="words"
           value={nombre}
           onChangeText={setNombre}
+          accessibilityLabel="Nombre completo"
         />
         {nombre.length > 0 && !nombreValido && (
-          <Text style={styles.error}>
+          <Text style={styles.error} accessibilityLiveRegion="polite">
             El nombre debe tener mínimo 3 letras.
           </Text>
         )}
@@ -58,6 +59,7 @@ export default function RegisterForm({
           autoCapitalize="none"
           value={pais}
           onChangeText={setPais}
+          accessibilityLabel="País"
         />
       </View>
 
@@ -72,6 +74,7 @@ export default function RegisterForm({
           autoCapitalize="none"
           value={correo}
           onChangeText={setCorreo}
+          accessibilityLabel="Correo electrónico"
         />
       </View>
 
@@ -85,9 +88,10 @@ export default function RegisterForm({
           secureTextEntry
           value={contrasena}
           onChangeText={setContrasena}
+          accessibilityLabel="Contraseña"
         />
         {contrasena.length > 0 && !contrasenaValida && (
-          <Text style={styles.error}>
+          <Text style={styles.error} accessibilityLiveRegion="polite">
             La contraseña debe tener mínimo 8 caracteres.
           </Text>
         )}
@@ -98,39 +102,39 @@ export default function RegisterForm({
 
 const createStyles = (colors: AppColors, isDark: boolean) =>
   StyleSheet.create({
-  container: {
-    width: "100%",
-    paddingVertical: 10,
-    gap: 20,
-  },
-  inputGroup: { gap: 8 },
-  label: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: colors.strongText,
-  },
-  input: {
-    height: 52,
-    borderWidth: 1.5,
-    borderColor: isDark ? colors.primarySoft : colors.border,
-    borderRadius: 26,
-    paddingHorizontal: 20,
-    fontSize: 16,
-    color: colors.text,
-    backgroundColor: colors.transparent,
-  },
-  error: {
-    color: colors.danger,
-    fontSize: 13,
-  },
-  forgotPasswordButton: {
-    alignSelf: "flex-start",
-    marginTop: 4,
-    marginBottom: 30,
-  },
-  forgotPasswordText: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: colors.link,
-  },
-});
+    container: {
+      width: "100%",
+      paddingVertical: 10,
+      gap: 20,
+    },
+    inputGroup: { gap: 8 },
+    label: {
+      fontSize: 18,
+      fontWeight: "bold",
+      color: colors.strongText,
+    },
+    input: {
+      height: 52,
+      borderWidth: 1.5,
+      borderColor: isDark ? colors.primarySoft : colors.border,
+      borderRadius: 26,
+      paddingHorizontal: 20,
+      fontSize: 16,
+      color: colors.text,
+      backgroundColor: colors.transparent,
+    },
+    error: {
+      color: colors.danger,
+      fontSize: 13,
+    },
+    forgotPasswordButton: {
+      alignSelf: "flex-start",
+      marginTop: 4,
+      marginBottom: 30,
+    },
+    forgotPasswordText: {
+      fontSize: 15,
+      fontWeight: "600",
+      color: colors.link,
+    },
+  });

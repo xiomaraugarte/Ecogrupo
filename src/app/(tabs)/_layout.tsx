@@ -1,7 +1,8 @@
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { Tabs } from 'expo-router';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { Tabs } from "expo-router";
+import { StyleSheet, View } from "react-native";
 
-import { useAppTheme } from '@/hooks/useAppTheme';
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function TabsLayout() {
   const { colors } = useAppTheme();
@@ -11,7 +12,7 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
-        tabBarActiveTintColor: colors.navigationIcon,
+        tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.navigationIcon,
         tabBarStyle: {
           height: 78,
@@ -23,49 +24,60 @@ export default function TabsLayout() {
           paddingBottom: 12,
         },
         tabBarItemStyle: {
-          height: 48,
+          minWidth: 48,
+          minHeight: 48,
+          height: 52,
           marginHorizontal: 8,
           borderRadius: 14,
-          overflow: 'hidden',
+          overflow: "hidden",
         },
         tabBarActiveBackgroundColor: colors.navigationActive,
         tabBarIconStyle: {
-          width: 32,
-          height: 32,
-          justifyContent: 'center',
-          alignItems: 'center',
+          width: 40,
+          height: 40,
+          justifyContent: "center",
+          alignItems: "center",
         },
       }}
     >
       <Tabs.Screen
         name="Home"
         options={{
-          title: 'Inicio',
-          tabBarIcon: ({ color }) => (
-            <MaterialIcons
-              name="home"
-              size={35}
-              color={color}
-            />
+          title: "Inicio",
+          tabBarAccessibilityLabel: "Pestaña Inicio",
+          tabBarIcon: ({ color, focused }) => (
+            <View style={styles.iconWrapper}>
+              <MaterialIcons
+                name="home"
+                size={focused ? 34 : 30}
+                color={color}
+              />
+              {focused && (
+                <View style={[styles.activeDot, { backgroundColor: color }]} />
+              )}
+            </View>
           ),
         }}
       />
 
-      <Tabs.Screen
-        name="index"
-        options={{ href: null }}
-      />
+      <Tabs.Screen name="index" options={{ href: null }} />
 
       <Tabs.Screen
         name="shopping"
         options={{
-          title: 'Potted Plant',
-          tabBarIcon: ({ color }) => (
-            <MaterialIcons
-              name="local-florist"
-              size={35}
-              color={color}
-            />
+          title: "Tienda",
+          tabBarAccessibilityLabel: "Pestaña Tienda",
+          tabBarIcon: ({ color, focused }) => (
+            <View style={styles.iconWrapper}>
+              <MaterialIcons
+                name="local-florist"
+                size={focused ? 34 : 30}
+                color={color}
+              />
+              {focused && (
+                <View style={[styles.activeDot, { backgroundColor: color }]} />
+              )}
+            </View>
           ),
         }}
       />
@@ -73,13 +85,19 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="map"
         options={{
-          title: 'Map',
-          tabBarIcon: ({ color }) => (
-            <MaterialIcons
-              name="map"
-              size={35}
-              color={color}
-            />
+          title: "Mapa",
+          tabBarAccessibilityLabel: "Pestaña Mapa",
+          tabBarIcon: ({ color, focused }) => (
+            <View style={styles.iconWrapper}>
+              <MaterialIcons
+                name="map"
+                size={focused ? 34 : 30}
+                color={color}
+              />
+              {focused && (
+                <View style={[styles.activeDot, { backgroundColor: color }]} />
+              )}
+            </View>
           ),
         }}
       />
@@ -87,16 +105,35 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
-          tabBarIcon: ({ color }) => (
-            <MaterialIcons
-              name="person"
-              size={35}
-              color={color}
-            />
+          title: "Perfil",
+          tabBarAccessibilityLabel: "Pestaña Perfil",
+          tabBarIcon: ({ color, focused }) => (
+            <View style={styles.iconWrapper}>
+              <MaterialIcons
+                name="person"
+                size={focused ? 34 : 30}
+                color={color}
+              />
+              {focused && (
+                <View style={[styles.activeDot, { backgroundColor: color }]} />
+              )}
+            </View>
           ),
         }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  iconWrapper: {
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 2,
+  },
+  activeDot: {
+    width: 16,
+    height: 3,
+    borderRadius: 2,
+  },
+});

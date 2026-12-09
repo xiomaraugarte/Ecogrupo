@@ -1,40 +1,37 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import { File, Paths } from 'expo-file-system';
-import * as ImagePicker from 'expo-image-picker';
-import { useEffect, useState } from 'react';
+import { MaterialIcons } from "@expo/vector-icons";
+import { File, Paths } from "expo-file-system";
+import * as ImagePicker from "expo-image-picker";
+import { useEffect, useState } from "react";
 
 import {
-    Alert,
-    Image,
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
-    Pressable,
-    ScrollView,
-    Text,
-    TextInput,
-    View,
-} from 'react-native';
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
-import { useAppTheme } from '@/hooks/useAppTheme';
-import { createStyles } from './EditProfileModal.styles';
-import { useProfile } from '@/context/ProfileContext';
+import { useProfile } from "@/context/ProfileContext";
+import { useAppTheme } from "@/hooks/useAppTheme";
+import { createStyles } from "./EditProfileModal.styles";
 
 interface Props {
   visible: boolean;
   onClose: () => void;
 }
 
-export default function EditProfileModal({
-  visible,
-  onClose,
-}: Props) {
+export default function EditProfileModal({ visible, onClose }: Props) {
   const { theme } = useAppTheme();
   const styles = createStyles(theme);
   const { profile, updateProfile } = useProfile();
 
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isPicking, setIsPicking] = useState(false);
@@ -52,7 +49,7 @@ export default function EditProfileModal({
 
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ['images'],
+        mediaTypes: ["images"],
         allowsEditing: true,
         aspect: [1, 1],
         quality: 0.7,
@@ -62,10 +59,7 @@ export default function EditProfileModal({
         setPhotoUri(result.assets[0].uri);
       }
     } catch {
-      Alert.alert(
-        'Error',
-        'No se pudo seleccionar la fotografía.'
-      );
+      Alert.alert("Error", "No se pudo seleccionar la fotografía.");
     } finally {
       setIsPicking(false);
     }
@@ -75,10 +69,7 @@ export default function EditProfileModal({
     if (isSaving || isPicking) return;
 
     if (!firstName.trim() || !lastName.trim()) {
-      Alert.alert(
-        'Datos incompletos',
-        'Introduce tu nombre y apellido.'
-      );
+      Alert.alert("Datos incompletos", "Introduce tu nombre y apellido.");
       return;
     }
 
@@ -88,14 +79,14 @@ export default function EditProfileModal({
       let savedPhotoUri = photoUri;
 
       if (photoUri && photoUri !== profile.photoUri) {
-        if (Platform.OS === 'web') {
+        if (Platform.OS === "web") {
           savedPhotoUri = photoUri;
         } else {
           const source = new File(photoUri);
 
           const destination = new File(
             Paths.document,
-            `profile-${Date.now()}-${source.name}`
+            `profile-${Date.now()}-${source.name}`,
           );
 
           source.copy(destination);
@@ -111,10 +102,7 @@ export default function EditProfileModal({
 
       onClose();
     } catch {
-      Alert.alert(
-        'Error',
-        'No se pudieron guardar los cambios.'
-      );
+      Alert.alert("Error", "No se pudieron guardar los cambios.");
     } finally {
       setIsSaving(false);
     }
@@ -126,7 +114,7 @@ export default function EditProfileModal({
 
   const avatar = photoUri
     ? { uri: photoUri }
-    : require('../../assets/images/foto_Xiomaro.png');
+    : require("../../assets/images/foto_Xiomaro.png");
 
   return (
     <Modal
@@ -137,7 +125,7 @@ export default function EditProfileModal({
     >
       <KeyboardAvoidingView
         style={styles.overlay}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -148,9 +136,11 @@ export default function EditProfileModal({
               <Text style={styles.title}>Editar perfil</Text>
 
               <Pressable
+                style={styles.closeButton}
                 onPress={closeModal}
                 disabled={isSaving || isPicking}
-                accessibilityLabel="Cerrar"
+                accessibilityRole="button"
+                accessibilityLabel="Cerrar ventana de editar perfil"
               >
                 <MaterialIcons
                   name="close"
@@ -165,12 +155,13 @@ export default function EditProfileModal({
               onPress={selectPhoto}
               disabled={isPicking || isSaving}
               accessibilityRole="button"
-              accessibilityLabel="Cambiar fotografía"
+              accessibilityLabel="Seleccionar fotografía de perfil"
             >
               <Image
                 source={avatar}
                 style={styles.avatar}
                 resizeMode="cover"
+                accessible={false}
               />
 
               <View style={styles.camera}>
@@ -183,12 +174,13 @@ export default function EditProfileModal({
             </Pressable>
 
             <Pressable
+              style={styles.changePhotoButton}
               onPress={selectPhoto}
               disabled={isPicking || isSaving}
+              accessibilityRole="button"
+              accessibilityLabel="Cambiar foto de perfil"
             >
-              <Text style={styles.changePhoto}>
-                Cambiar foto
-              </Text>
+              <Text style={styles.changePhoto}>Cambiar foto</Text>
             </Pressable>
 
             <View style={styles.field}>
@@ -203,6 +195,7 @@ export default function EditProfileModal({
                 editable={!isSaving}
                 placeholder="Nombre"
                 placeholderTextColor={theme.colors.textMuted}
+                accessibilityLabel="Nombre"
               />
             </View>
 
@@ -218,6 +211,7 @@ export default function EditProfileModal({
                 editable={!isSaving}
                 placeholder="Apellido"
                 placeholderTextColor={theme.colors.textMuted}
+                accessibilityLabel="Apellido"
               />
             </View>
 
@@ -226,9 +220,12 @@ export default function EditProfileModal({
               onPress={saveProfile}
               disabled={isSaving || isPicking}
               accessibilityRole="button"
+              accessibilityLabel={
+                isSaving ? "Guardando cambios" : "Guardar cambios del perfil"
+              }
             >
               <Text style={styles.saveText}>
-                {isSaving ? 'Guardando...' : 'Guardar'}
+                {isSaving ? "Guardando..." : "Guardar"}
               </Text>
             </Pressable>
 
@@ -236,6 +233,8 @@ export default function EditProfileModal({
               style={styles.cancelButton}
               onPress={closeModal}
               disabled={isSaving || isPicking}
+              accessibilityRole="button"
+              accessibilityLabel="Cancelar edición de perfil"
             >
               <Text style={styles.cancelText}>Cancelar</Text>
             </Pressable>

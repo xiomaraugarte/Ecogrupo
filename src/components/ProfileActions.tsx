@@ -24,6 +24,7 @@ export default function ProfileActions() {
           onPress={() => setEditVisible(true)}
           disabled={!isLoaded}
           accessibilityRole="button"
+          accessibilityLabel="Editar perfil de usuario"
         >
           <Text style={[styles.buttonText, styles.primaryText]}>
             Editar perfil
@@ -35,6 +36,7 @@ export default function ProfileActions() {
           onPress={() => setAddFriendVisible(true)}
           disabled={!isLoaded}
           accessibilityRole="button"
+          accessibilityLabel="Añadir amigos al grupo"
         >
           <Text style={[styles.buttonText, styles.secondaryText]}>
             Añadir amigos
@@ -65,7 +67,8 @@ const createStyles = (theme: AppTheme) =>
 
     button: {
       flex: 1,
-      minHeight: theme.button.minHeight,
+      minWidth: 48,
+      minHeight: Math.max(48, theme.button.minHeight),
       borderRadius: theme.button.borderRadius,
       paddingVertical: theme.button.paddingVertical,
       paddingHorizontal: theme.spacing.sm,

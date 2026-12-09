@@ -1,7 +1,7 @@
-import { StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
-import type { AppTheme } from '@/constants/theme';
-import { useAppTheme } from '@/hooks/useAppTheme';
+import type { AppTheme } from "@/constants/theme";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type ButtonsecProps = {
   onPress: () => void;
@@ -17,6 +17,7 @@ export default function Buttonsec({ onPress }: ButtonsecProps) {
       activeOpacity={0.7}
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityLabel="Iniciar sesión en EcoGrupo"
     >
       <Text style={styles.buttonText}>Iniciar sesión</Text>
     </TouchableOpacity>
@@ -26,12 +27,13 @@ export default function Buttonsec({ onPress }: ButtonsecProps) {
 const createStyles = (theme: AppTheme) =>
   StyleSheet.create({
     button: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      alignItems: 'center',
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
       gap: 8,
       backgroundColor: theme.colors.buttonSecondary,
-      minHeight: theme.button.minHeight,
+      minWidth: 48,
+      minHeight: Math.max(48, theme.button.minHeight),
       borderRadius: theme.button.borderRadius,
       paddingVertical: theme.button.paddingVertical,
       paddingHorizontal: theme.button.paddingHorizontal,

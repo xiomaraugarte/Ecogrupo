@@ -38,6 +38,8 @@ export default function HomeProductCard() {
               pressed && styles.buttonPressed,
             ]}
             onPress={() => router.push("/(tabs)/shopping")}
+            accessibilityRole="button"
+            accessibilityLabel="Ver tienda de productos reciclables"
           >
             <Text style={styles.buttonText}>Ver tienda</Text>
           </Pressable>
@@ -115,10 +117,13 @@ const createStyles = (colors: AppColors) =>
     },
 
     button: {
+      minWidth: 48,
+      minHeight: 48,
       backgroundColor: colors.homeProductButton,
       borderRadius: 16,
       paddingVertical: 12,
       alignItems: "center",
+      justifyContent: "center",
       marginTop: 5,
     },
 
