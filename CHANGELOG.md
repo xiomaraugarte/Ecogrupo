@@ -3,6 +3,81 @@
 Registro de las actualizaciones y mejoras realizadas
 en la aplicación Ecogrupo.
 
+## [1.5.4] - 2026-12-09
+
+### Tipo de mantenimiento
+
+Perfectivo.
+
+### Issue
+
+[#73 — Contraste de color](https://github.com/xiomaraugarte/Ecogrupo/issues/73)
+
+### Mejoras
+
+- Mejora del contraste de los textos secundarios y placeholders en modo claro.
+- Ajuste del color del trofeo de la tarjeta del objetivo semanal.
+- Mejora del contraste entre la pista y el relleno de la barra de progreso en modo claro y oscuro.
+- Mejora de la visibilidad de los bordes de formularios y tarjetas.
+- Incorporación del token `onboardingInactive` para los indicadores inactivos del onboarding.
+- Conservación de los colores de las semanas completadas e incompletas de la racha, debido a que cumplen con el contraste requerido sobre sus fondos.
+- Centralización de los cambios de color en `colors.ts`.
+- Conservación de la identidad visual y las funcionalidades existentes.
+
+### Validación de contraste
+
+Se calcularon las relaciones de contraste siguiendo la fórmula de luminancia relativa de WCAG 2.2, considerando un mínimo de 4,5:1 para textos normales y 3:1 para elementos gráficos funcionales.
+
+**Modo claro:**
+
+- Texto secundario sobre el fondo principal: 5,07:1.
+- Texto secundario sobre fondo blanco: 5,57:1.
+- Trofeo del ranking: 3,88:1.
+- Relleno de la barra de progreso sobre su pista: 3,68:1.
+- Bordes de formularios sobre fondo blanco: 4,47:1.
+- Indicadores inactivos del onboarding: 3,50:1.
+
+**Modo oscuro:**
+
+- Pista de la barra de progreso sobre la tarjeta: 3,17:1.
+- Relleno de la barra de progreso sobre su pista: 3,12:1.
+- Bordes sobre tarjetas: 4,07:1.
+
+### Pruebas realizadas
+
+- Verificación de TypeScript mediante `npx tsc --noEmit`, sin errores.
+- Verificación mediante `git diff --check`, sin errores.
+- Comprobación del límite de 250 líneas por archivo.
+- Validación visual y funcional en el emulador de Android Studio.
+- 6 pruebas satisfactorias en modo claro.
+- 4 pruebas satisfactorias en modo oscuro.
+- 6 pruebas generales satisfactorias.
+- Total: 16 de 16 pruebas satisfactorias.
+- Verificación de las funcionalidades de Inicio, Perfil, Tienda, Carrito, Mapa y registro de reciclaje.
+- Verificación del cambio entre modo claro y oscuro.
+
+### Archivos modificados
+
+- `src/constants/colors.ts`
+- `src/app/Onboarding.tsx`
+
+### Justificación del versionado
+
+Se incrementó la versión PATCH de 1.5.3 a 1.5.4 debido a las correcciones de contraste realizadas sobre la interfaz existente, mejorando la accesibilidad y la legibilidad de los elementos visuales sin incorporar nuevas funcionalidades ni introducir cambios incompatibles con las versiones anteriores.
+
+### Alcances y limitaciones
+
+Las relaciones de contraste calculadas corresponden a las combinaciones de colores evaluadas. Las pruebas realizadas no constituyen una certificación integral de conformidad con WCAG 2.2.
+
+### Build
+
+- Versión: 1.5.4
+- VersionCode: Pendiente de confirmación.
+- Plataforma: Android.
+- Formato: AAB.
+- Perfil: Production.
+- Estado: Pendiente de compilación.
+
 ## [1.5.3] — PATCH
 
 **Fecha:** 09/12/2026
