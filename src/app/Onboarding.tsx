@@ -213,7 +213,7 @@ const createStyles = (colors: AppColors) =>
       width: 8,
       height: 8,
       borderRadius: 999,
-      backgroundColor: colors.incomplete,
+      backgroundColor: colors.onboardingInactive,
     },
     dotActive: {
       width: 24,
