@@ -3,6 +3,58 @@
 Registro de las actualizaciones y mejoras realizadas
 en la aplicación Ecogrupo.
 
+## [1.5.3] — PATCH
+
+**Fecha:** 09/12/2026
+
+**Tipo de mantenimiento:** Perfectivo.
+
+**Issue:** [#69 — Accesibilidad](https://github.com/xiomaraugarte/Ecogrupo/issues/69)
+
+### Mejoras
+
+- Traducción de los nombres de las pestañas de navegación al español.
+- Incorporación de etiquetas de accesibilidad mediante `accessibilityLabel`.
+- Identificación de elementos interactivos mediante `accessibilityRole`.
+- Ampliación de las áreas táctiles de los botones para alcanzar dimensiones mínimas de 48 × 48 dp.
+- Incorporación de un indicador visual debajo de la pestaña activa, permitiendo identificarla sin depender únicamente del color.
+- Mejora de las etiquetas de accesibilidad de los formularios y modales.
+- Incorporación de etiquetas dinámicas para identificar los productos al añadir, reducir o eliminar unidades.
+- Mejoras de accesibilidad en Inicio, Tienda, Perfil, Mapa, Carrito y Hogar sostenible.
+- Incorporación de `accessibilityLiveRegion` en las pantallas de éxito y error.
+- Ampliación del tiempo de visualización de las pantallas de éxito de reciclaje y racha.
+- Conservación de las funcionalidades implementadas en las versiones anteriores.
+- Compatibilidad con el modo claro y oscuro.
+
+### Pruebas realizadas
+
+- Verificación de TypeScript mediante `npx tsc --noEmit`, sin errores.
+- Verificación mediante `git diff --check`, sin errores.
+- Revisión del código de los 34 archivos modificados.
+- Comprobación del límite de 250 líneas por archivo TypeScript y TSX dentro del directorio `src`.
+- Pruebas funcionales y visuales en el emulador de Android Studio.
+- Pruebas de navegación utilizando TalkBack.
+- Verificación de la lectura de botones y textos informativos.
+- Comprobación del flujo de registro de reciclaje utilizando TalkBack.
+- Verificación de la compatibilidad con el modo claro y oscuro.
+
+### Justificación del versionado
+
+Se incrementó la versión PATCH de 1.5.2 a 1.5.3 debido a las mejoras de accesibilidad realizadas sobre las funcionalidades existentes. Estas modificaciones permiten que la aplicación sea más fácil de utilizar mediante lectores de pantalla y controles táctiles, sin incorporar nuevas funcionalidades principales ni introducir cambios incompatibles con la versión anterior.
+
+### Alcances y limitaciones
+
+Las pruebas de accesibilidad se realizaron mediante TalkBack en el emulador de Android Studio. Las mejoras de contraste de color se abordarán de forma independiente en el issue #73.
+
+### Build
+
+- Versión: 1.5.3
+- VersionCode: Pendiente de confirmación.
+- Plataforma: Android.
+- Formato: AAB.
+- Perfil: Production.
+- Enlace: Pendiente de compilación.
+
 ## [1.5.2] — PATCH
 
 **Fecha:** 08/12/2026
