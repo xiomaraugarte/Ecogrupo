@@ -49,11 +49,17 @@ Las pruebas de accesibilidad se realizaron mediante TalkBack en el emulador de A
 ### Build
 
 - Versión: 1.5.3
-- VersionCode: Pendiente de confirmación.
-- Plataforma: Android.
-- Formato: AAB.
-- Perfil: Production.
-- Enlace: Pendiente de compilación.
+- VersionCode: 11
+- Plataforma: Android
+- Formato: AAB
+- Perfil: Production
+- Estado: Succeeded
+- Commit: `48d4082`
+- Fecha de compilación: 09/12/2026
+
+[Ver build en Expo](https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/37b57e2b-6e87-4b15-aa2a-7dc900afa26f)
+
+[Descargar AAB](https://expo.dev/artifacts/eas/NQbY7iJFfCiUy5Q7t9tze3Yr_KdkJskhNbzvQI05tks.aab)
 
 ## [1.5.2] — PATCH
 
