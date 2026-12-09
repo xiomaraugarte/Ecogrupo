@@ -1,15 +1,15 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import {
-    Alert,
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
-    Pressable,
-    ScrollView,
-    Text,
-    TextInput,
-    View,
+  Alert,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 
 import { useRecycling } from "@/context/RecyclingContext";
@@ -109,9 +109,11 @@ export default function AddFriendModal({ visible, onClose }: Props) {
               <Text style={styles.title}>Añadir amigos</Text>
 
               <Pressable
+                style={styles.closeButton}
                 onPress={closeModal}
                 disabled={isSaving}
-                accessibilityLabel="Cerrar"
+                accessibilityRole="button"
+                accessibilityLabel="Cerrar ventana de añadir amigos"
               >
                 <MaterialIcons
                   name="close"
@@ -133,6 +135,7 @@ export default function AddFriendModal({ visible, onClose }: Props) {
                 editable={!isSaving}
                 placeholder="Ej. María Gómez"
                 placeholderTextColor={theme.colors.textMuted}
+                accessibilityLabel="Nombre o usuario del amigo"
               />
             </View>
 
@@ -141,6 +144,7 @@ export default function AddFriendModal({ visible, onClose }: Props) {
               onPress={handleAddFriend}
               disabled={isSaving}
               accessibilityRole="button"
+              accessibilityLabel={isSaving ? "Añadiendo amigo" : "Añadir amigo"}
             >
               <Text style={styles.saveText}>
                 {isSaving ? "Añadiendo..." : "Añadir"}
@@ -151,6 +155,8 @@ export default function AddFriendModal({ visible, onClose }: Props) {
               style={styles.cancelButton}
               onPress={closeModal}
               disabled={isSaving}
+              accessibilityRole="button"
+              accessibilityLabel="Cancelar"
             >
               <Text style={styles.cancelText}>Cancelar</Text>
             </Pressable>

@@ -1,6 +1,6 @@
-import type { AppTheme } from '@/constants/theme';
-import { useRecycling } from '@/context/RecyclingContext';
-import { useAppTheme } from '@/hooks/useAppTheme';
+import type { AppTheme } from "@/constants/theme";
+import { useRecycling } from "@/context/RecyclingContext";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRef, useState } from "react";
 import {
@@ -14,7 +14,9 @@ import {
 } from "react-native";
 
 type RecyclingState = ReturnType<typeof useRecycling>;
-export type RecyclingResult = Awaited<ReturnType<RecyclingState['registerRecycling']>>;
+export type RecyclingResult = Awaited<
+  ReturnType<RecyclingState["registerRecycling"]>
+>;
 
 type Props = {
   visible: boolean;
@@ -50,7 +52,11 @@ export default function RecyclingCodeModal({
     try {
       result = await registerRecycling(code);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "No se pudo registrar el reciclaje.");
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : "No se pudo registrar el reciclaje.",
+      );
       return;
     } finally {
       submittingRef.current = false;
@@ -82,7 +88,7 @@ export default function RecyclingCodeModal({
           <Pressable
             style={styles.closeButton}
             onPress={handleClose}
-            accessibilityLabel="Cerrar"
+            accessibilityLabel="Cerrar ventana de registro"
             accessibilityRole="button"
             disabled={isSubmitting}
           >
@@ -102,7 +108,7 @@ export default function RecyclingCodeModal({
             placeholderTextColor={colors.textMuted}
             keyboardAppearance={isDark ? "dark" : "light"}
             value={code}
-            onChangeText={value => {
+            onChangeText={(value) => {
               setCode(value);
               setError("");
             }}
@@ -110,6 +116,7 @@ export default function RecyclingCodeModal({
             autoCorrect={false}
             editable={!isSubmitting}
             accessibilityLabel="Código de reciclaje"
+            accessibilityHint="Escribe el código mostrado en la máquina recicladora"
           />
 
           {!!error && (
@@ -125,10 +132,18 @@ export default function RecyclingCodeModal({
           )}
 
           <Pressable
-            style={[styles.acceptButton, (isSubmitting || !isLoaded) && styles.disabled]}
+            style={[
+              styles.acceptButton,
+              (isSubmitting || !isLoaded) && styles.disabled,
+            ]}
             onPress={handleAccept}
             disabled={isSubmitting || !isLoaded}
             accessibilityRole="button"
+            accessibilityLabel={
+              isSubmitting
+                ? "Guardando reciclaje"
+                : "Aceptar y registrar código"
+            }
           >
             <Text style={styles.acceptText}>
               {isSubmitting ? "Guardando..." : "Aceptar"}
@@ -155,15 +170,18 @@ const createStyles = (theme: AppTheme, isDark: boolean) => {
       borderColor: isDark ? colors.primarySoft : colors.border,
       borderRadius: 18,
       paddingHorizontal: 32,
-      paddingTop: 46,
+      paddingTop: 54,
       paddingBottom: 44,
       minHeight: 370,
     },
     closeButton: {
       position: "absolute",
-      right: 12,
+      right: 10,
       top: 10,
-      padding: 4,
+      minWidth: 48,
+      minHeight: 48,
+      alignItems: "center",
+      justifyContent: "center",
       zIndex: 1,
     },
     title: {
@@ -202,8 +220,9 @@ const createStyles = (theme: AppTheme, isDark: boolean) => {
       justifyContent: "center",
       marginTop: 34,
       alignSelf: "center",
+      minWidth: 48,
       width: "55%",
-      minHeight: theme.button.minHeight,
+      minHeight: Math.max(48, theme.button.minHeight),
     },
     acceptText: {
       fontSize: theme.button.fontSize,

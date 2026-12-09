@@ -6,14 +6,14 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import {
-    Dimensions,
-    FlatList,
-    NativeScrollEvent,
-    NativeSyntheticEvent,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  FlatList,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -92,7 +92,12 @@ export default function Onboarding() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={handleFinish} style={styles.skipButton}>
+        <TouchableOpacity
+          onPress={handleFinish}
+          style={styles.skipButton}
+          accessibilityRole="button"
+          accessibilityLabel="Saltar introducción"
+        >
           <Text style={styles.skipText}>Saltar</Text>
         </TouchableOpacity>
       </View>
@@ -126,7 +131,14 @@ export default function Onboarding() {
           ))}
         </View>
 
-        <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
+        <TouchableOpacity
+          style={styles.nextButton}
+          onPress={handleNext}
+          accessibilityRole="button"
+          accessibilityLabel={
+            isLastSlide ? "Comenzar a usar EcoGrupo" : "Siguiente pantalla"
+          }
+        >
           <Text style={styles.nextButtonText}>
             {isLastSlide ? "Comenzar" : "Siguiente"}
           </Text>
@@ -148,8 +160,11 @@ const createStyles = (colors: AppColors) =>
       paddingTop: 16,
     },
     skipButton: {
-      paddingVertical: 4,
-      paddingHorizontal: 8,
+      minWidth: 48,
+      minHeight: 48,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 12,
     },
     skipText: {
       fontSize: 16,
@@ -205,10 +220,13 @@ const createStyles = (colors: AppColors) =>
       backgroundColor: colors.primary,
     },
     nextButton: {
+      minWidth: 48,
+      minHeight: 48,
       backgroundColor: colors.buttonPrimary,
       paddingVertical: 16,
       borderRadius: 26,
       alignItems: "center",
+      justifyContent: "center",
     },
     nextButtonText: {
       color: colors.buttonPrimaryText,

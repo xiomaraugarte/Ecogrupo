@@ -1,14 +1,8 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import {
-    Modal,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
-} from 'react-native';
+import { MaterialIcons } from "@expo/vector-icons";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
-import type { AppColors } from '@/constants/colors';
-import { useAppTheme } from '@/hooks/useAppTheme';
+import type { AppColors } from "@/constants/colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type RecyclingPointsModalProps = {
   visible: boolean;
@@ -16,11 +10,11 @@ type RecyclingPointsModalProps = {
 };
 
 const bottlePoints = [
-  { size: '300 ml', points: '+ 1 puntos' },
-  { size: '500 ml', points: '+ 2 puntos' },
-  { size: '1 litro', points: '+ 3 puntos' },
-  { size: '2 y 3 litros', points: '+ 5 puntos' },
-  { size: '5 litros', points: '+ 10 puntos' },
+  { size: "300 ml", points: "+ 1 puntos" },
+  { size: "500 ml", points: "+ 2 puntos" },
+  { size: "1 litro", points: "+ 3 puntos" },
+  { size: "2 y 3 litros", points: "+ 5 puntos" },
+  { size: "5 litros", points: "+ 10 puntos" },
 ];
 
 export default function RecyclingPointsModal({
@@ -40,16 +34,15 @@ export default function RecyclingPointsModal({
       <View style={styles.overlay}>
         <View style={styles.frame}>
           <View style={styles.container}>
-
             <Pressable
               style={styles.closeButton}
               onPress={onClose}
               accessibilityRole="button"
-              accessibilityLabel="Cerrar"
+              accessibilityLabel="Cerrar tabla de puntos"
             >
               <MaterialIcons
                 name="close"
-                size={42}
+                size={38}
                 color={colors.onRecyclingCard}
               />
             </Pressable>
@@ -72,18 +65,11 @@ export default function RecyclingPointsModal({
 
             <View style={styles.table}>
               <View style={styles.tableHeader}>
-                <Text
-                  style={[
-                    styles.headerText,
-                    styles.leftCell,
-                  ]}
-                >
+                <Text style={[styles.headerText, styles.leftCell]}>
                   Botella
                 </Text>
 
-                <Text style={styles.headerText}>
-                  Puntos
-                </Text>
+                <Text style={styles.headerText}>Puntos</Text>
               </View>
 
               {bottlePoints.map((bottle, index) => (
@@ -91,26 +77,17 @@ export default function RecyclingPointsModal({
                   key={bottle.size}
                   style={[
                     styles.tableRow,
-                    index === bottlePoints.length - 1 &&
-                      styles.lastRow,
+                    index === bottlePoints.length - 1 && styles.lastRow,
                   ]}
                 >
-                  <Text
-                    style={[
-                      styles.cellText,
-                      styles.leftCell,
-                    ]}
-                  >
+                  <Text style={[styles.cellText, styles.leftCell]}>
                     {bottle.size}
                   </Text>
 
-                  <Text style={styles.cellText}>
-                    {bottle.points}
-                  </Text>
+                  <Text style={styles.cellText}>{bottle.points}</Text>
                 </View>
               ))}
             </View>
-
           </View>
         </View>
       </View>
@@ -118,98 +95,103 @@ export default function RecyclingPointsModal({
   );
 }
 
-const createStyles = (colors: AppColors) => StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: colors.recyclingPointsOverlay,
-    justifyContent: 'center',
-    paddingHorizontal: 12,
-  },
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    overlay: {
+      flex: 1,
+      backgroundColor: colors.recyclingPointsOverlay,
+      justifyContent: "center",
+      paddingHorizontal: 12,
+    },
 
-  frame: {
-    backgroundColor: colors.recyclingPointsFrame,
-    borderRadius: 40,
-    padding: 12,
-  },
+    frame: {
+      backgroundColor: colors.recyclingPointsFrame,
+      borderRadius: 40,
+      padding: 12,
+    },
 
-  container: {
-    backgroundColor: colors.recyclingPointsBackground,
-    borderRadius: 48,
-    paddingHorizontal: 24,
-    paddingTop: 90,
-    paddingBottom: 30,
-  },
+    container: {
+      backgroundColor: colors.recyclingPointsBackground,
+      borderRadius: 48,
+      paddingHorizontal: 24,
+      paddingTop: 90,
+      paddingBottom: 30,
+    },
 
-  closeButton: {
-    position: 'absolute',
-    top: 25,
-    right: 25,
-    zIndex: 1,
-  },
+    closeButton: {
+      position: "absolute",
+      top: 20,
+      right: 20,
+      minWidth: 48,
+      minHeight: 48,
+      alignItems: "center",
+      justifyContent: "center",
+      zIndex: 1,
+    },
 
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 16,
-  },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      marginBottom: 16,
+    },
 
-  title: {
-    flex: 1,
-    color: colors.onRecyclingCard,
-    fontSize: 29,
-    fontWeight: 'bold',
-    lineHeight: 34,
-  },
+    title: {
+      flex: 1,
+      color: colors.onRecyclingCard,
+      fontSize: 29,
+      fontWeight: "bold",
+      lineHeight: 34,
+    },
 
-  description: {
-    color: colors.onRecyclingCard,
-    fontSize: 22,
-    lineHeight: 29,
-    marginBottom: 24,
-  },
+    description: {
+      color: colors.onRecyclingCard,
+      fontSize: 22,
+      lineHeight: 29,
+      marginBottom: 24,
+    },
 
-  table: {
-    width: '100%',
-  },
+    table: {
+      width: "100%",
+    },
 
-  tableHeader: {
-    flexDirection: 'row',
-    borderBottomWidth: 3,
-    borderBottomColor: colors.onRecyclingCard,
-  },
+    tableHeader: {
+      flexDirection: "row",
+      borderBottomWidth: 3,
+      borderBottomColor: colors.onRecyclingCard,
+    },
 
-  headerText: {
-    flex: 1,
-    color: colors.onRecyclingCard,
-    fontSize: 27,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    paddingBottom: 10,
-  },
+    headerText: {
+      flex: 1,
+      color: colors.onRecyclingCard,
+      fontSize: 27,
+      fontWeight: "bold",
+      textAlign: "center",
+      paddingBottom: 10,
+    },
 
-  tableRow: {
-    flexDirection: 'row',
-    borderBottomWidth: 3,
-    borderBottomColor: colors.onRecyclingCard,
-    minHeight: 49,
-    alignItems: 'center',
-  },
+    tableRow: {
+      flexDirection: "row",
+      borderBottomWidth: 3,
+      borderBottomColor: colors.onRecyclingCard,
+      minHeight: 49,
+      alignItems: "center",
+    },
 
-  lastRow: {
-    borderBottomWidth: 0,
-  },
+    lastRow: {
+      borderBottomWidth: 0,
+    },
 
-  cellText: {
-    flex: 1,
-    color: colors.onRecyclingCard,
-    fontSize: 21,
-    textAlign: 'center',
-    paddingVertical: 8,
-  },
+    cellText: {
+      flex: 1,
+      color: colors.onRecyclingCard,
+      fontSize: 21,
+      textAlign: "center",
+      paddingVertical: 8,
+    },
 
-  leftCell: {
-    borderRightWidth: 3,
-    borderRightColor: colors.onRecyclingCard,
-  },
-});
+    leftCell: {
+      borderRightWidth: 3,
+      borderRightColor: colors.onRecyclingCard,
+    },
+  });

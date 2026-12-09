@@ -1,12 +1,6 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
-import {
-  Image,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import type { AppColors } from "@/constants/colors";
 import { Place, PLACES } from "@/constants/places";
@@ -24,6 +18,7 @@ export default function EcoMap() {
         source={require("../../assets/images/Mapa.png")}
         style={styles.map}
         resizeMode="cover"
+        accessibilityLabel="Mapa de puntos de reciclaje"
       />
 
       {PLACES.map((place) => (
@@ -38,12 +33,10 @@ export default function EcoMap() {
           ]}
           onPress={() => setSelected(place)}
           activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel={`Punto de reciclaje ${place.name}, a ${place.distance}`}
         >
-          <MaterialIcons
-            name="recycling"
-            size={38}
-            color={colors.primary}
-          />
+          <MaterialIcons name="recycling" size={36} color={colors.primary} />
         </TouchableOpacity>
       ))}
 
@@ -57,44 +50,27 @@ export default function EcoMap() {
                 color={colors.primarySoft}
               />
 
-              <Text style={styles.cardTitle}>
-                {selected.name}
-              </Text>
+              <Text style={styles.cardTitle}>{selected.name}</Text>
             </View>
 
             <TouchableOpacity
+              style={styles.closeButton}
               onPress={() => setSelected(null)}
-              hitSlop={{
-                top: 10,
-                bottom: 10,
-                left: 10,
-                right: 10,
-              }}
+              accessibilityRole="button"
+              accessibilityLabel="Cerrar información del punto de reciclaje"
             >
-              <MaterialIcons
-                name="close"
-                size={24}
-                color={colors.text}
-              />
+              <MaterialIcons name="close" size={24} color={colors.text} />
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.addressText}>
-            {selected.address}
-          </Text>
+          <Text style={styles.addressText}>{selected.address}</Text>
 
-          <Text style={styles.distanceText}>
-            {selected.distance}
-          </Text>
+          <Text style={styles.distanceText}>{selected.distance}</Text>
 
           <View style={styles.materialsContainer}>
-            <Text style={styles.materialsTitle}>
-              Materiales aceptados
-            </Text>
+            <Text style={styles.materialsTitle}>Materiales aceptados</Text>
 
-            <Text style={styles.materialsText}>
-              {selected.materials}
-            </Text>
+            <Text style={styles.materialsText}>{selected.materials}</Text>
           </View>
         </View>
       )}
@@ -113,19 +89,18 @@ const createStyles = (colors: AppColors, isDark: boolean) =>
     map: {
       width: "100%",
       height: "100%",
-      opacity: isDark ? 0.6 : 1,
+      opacity: isDark ? 0.8 : 1,
     },
 
     markerContainer: {
       position: "absolute",
-      transform: [
-        { translateX: -19 },
-        { translateY: -19 },
-      ],
-      backgroundColor: isDark
-        ? colors.background
-        : colors.transparent,
-      borderRadius: 19,
+      minWidth: 48,
+      minHeight: 48,
+      alignItems: "center",
+      justifyContent: "center",
+      transform: [{ translateX: -24 }, { translateY: -24 }],
+      backgroundColor: isDark ? colors.background : colors.transparent,
+      borderRadius: 24,
       zIndex: 2,
     },
 
@@ -160,12 +135,21 @@ const createStyles = (colors: AppColors, isDark: boolean) =>
       flexDirection: "row",
       alignItems: "center",
       gap: 10,
+      flex: 1,
+    },
+
+    closeButton: {
+      minWidth: 48,
+      minHeight: 48,
+      alignItems: "center",
+      justifyContent: "center",
     },
 
     cardTitle: {
       fontSize: 20,
       fontWeight: "bold",
       color: colors.strongText,
+      flex: 1,
     },
 
     addressText: {

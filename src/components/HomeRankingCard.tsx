@@ -1,10 +1,10 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { MaterialIcons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { useRecycling } from '@/context/RecyclingContext';
-import type { AppTheme } from '@/constants/theme';
-import { useAppTheme } from '@/hooks/useAppTheme';
+import type { AppTheme } from "@/constants/theme";
+import { useRecycling } from "@/context/RecyclingContext";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function HomeRankingCard() {
   const router = useRouter();
@@ -14,37 +14,39 @@ export default function HomeRankingCard() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
-        ¡Cumple tu objetivo semanal!
-      </Text>
+      <Text style={styles.title}>¡Cumple tu objetivo semanal!</Text>
 
       <View style={styles.content}>
         <View style={styles.information}>
           <Text style={styles.description}>
             {!isLoaded
-              ? 'Cargando actividad...'
+              ? "Cargando actividad..."
               : recycledThisWeek
-                ? '¡Ya reciclaste esta semana!'
-                : 'Recicla esta semana para completar tu objetivo.'}
+                ? "¡Ya reciclaste esta semana!"
+                : "Recicla esta semana para completar tu objetivo."}
           </Text>
 
           <View style={styles.progressBackground}>
-            <View style={[styles.progress, { width: isLoaded && recycledThisWeek ? '100%' : '0%' }]} />
+            <View
+              style={[
+                styles.progress,
+                { width: isLoaded && recycledThisWeek ? "100%" : "0%" },
+              ]}
+            />
           </View>
 
           <Pressable
             style={styles.button}
             accessibilityRole="button"
+            accessibilityLabel="Ver ranking de amigos"
             onPress={() =>
               router.navigate({
-                pathname: '/(tabs)/profile',
-                params: { section: 'ranking' },
+                pathname: "/(tabs)/profile",
+                params: { section: "ranking" },
               })
             }
           >
-            <Text style={styles.buttonText}>
-              Ver ranking
-            </Text>
+            <Text style={styles.buttonText}>Ver ranking</Text>
           </Pressable>
         </View>
 
@@ -71,13 +73,13 @@ const createStyles = (theme: AppTheme) => {
 
     title: {
       fontSize: 19,
-      fontWeight: 'bold',
+      fontWeight: "bold",
       color: colors.rankingText,
     },
 
     content: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: 8,
     },
 
@@ -95,24 +97,25 @@ const createStyles = (theme: AppTheme) => {
       height: 27,
       backgroundColor: colors.rankingProgressBackground,
       borderRadius: 20,
-      overflow: 'hidden',
+      overflow: "hidden",
     },
 
     progress: {
-      height: '100%',
+      height: "100%",
       backgroundColor: colors.rankingProgress,
       borderRadius: 20,
     },
 
     button: {
-      alignSelf: 'center',
-      minHeight: theme.button.minHeight,
+      alignSelf: "center",
+      minWidth: 48,
+      minHeight: Math.max(48, theme.button.minHeight),
       backgroundColor: colors.buttonPrimary,
       borderRadius: theme.button.borderRadius,
       paddingVertical: theme.button.paddingVertical,
       paddingHorizontal: theme.button.paddingHorizontal,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
       marginTop: 4,
     },
 
@@ -120,7 +123,7 @@ const createStyles = (theme: AppTheme) => {
       color: colors.buttonPrimaryText,
       fontSize: theme.button.fontSize,
       fontWeight: theme.button.fontWeight,
-      textAlign: 'center',
+      textAlign: "center",
     },
   });
 };
