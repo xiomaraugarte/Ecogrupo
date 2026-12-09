@@ -44,12 +44,17 @@ Se incrementó la versión PATCH de 1.5.1 a 1.5.2 debido a la corrección de fun
 ### Build
 
 - Versión: 1.5.2
-- VersionCode: Pendiente de confirmación.
-- Plataforma: Android.
-- Formato: AAB.
-- Perfil: Production.
-- Enlace: Pendiente de compilación.
+- VersionCode: 10
+- Plataforma: Android
+- Formato: AAB
+- Perfil: Production
+- Estado: Succeeded
+- Commit: `0ca527c`
+- Fecha de compilación: 08/12/2026
 
+[Ver build en Expo](https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/6c261443-ed61-4e85-a702-20dfbb871897)
+
+[Descargar AAB](https://expo.dev/artifacts/eas/v9PLMaPkn22GqNbk_RMFHcXqtEYqMTByTxylOitohvI.aab)
 
 ## [1.5.1] — PATCH
 
