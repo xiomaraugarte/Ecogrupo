@@ -3,6 +3,54 @@
 Registro de las actualizaciones y mejoras realizadas
 en la aplicación Ecogrupo.
 
+## [1.5.2] — PATCH
+
+**Fecha:** 08/12/2026
+
+**Tipo de mantenimiento:** Correctivo.
+
+**Issue:** [#72 — Botones sin funcionalidad](https://github.com/xiomaraugarte/Ecogrupo/issues/72)
+
+### Correcciones
+
+- Eliminación de la navegación hacia la pantalla de error al presionar las tarjetas de impacto ambiental personal y grupal.
+- Conversión de las tarjetas de impacto ambiental en elementos informativos no interactivos.
+- Implementación de la navegación del botón Ver tienda hacia la pantalla de Tienda.
+- Implementación del modal Añadir amigos en Perfil.
+- Validación de nombres vacíos y prevención del registro de amigos duplicados.
+- Almacenamiento persistente de los amigos mediante AsyncStorage.
+- Corrección de la sincronización del estado de amigos, permitiendo actualizar el contador y el ranking inmediatamente, sin necesidad de reiniciar la aplicación.
+- Conservación de los puntos y las rachas de reciclaje registrados en la versión anterior.
+- Conservación de la compatibilidad con el modo claro y oscuro.
+
+### Pruebas realizadas
+
+- 17 comprobaciones funcionales iniciales en Android, de las cuales 15 fueron satisfactorias.
+- Identificación de dos problemas relacionados con la actualización inmediata del contador de amigos y del ranking.
+- Corrección de los problemas identificados durante la revisión del Pull Request.
+- 6 comprobaciones funcionales posteriores a la corrección, todas satisfactorias.
+- Validación de la persistencia de amigos al cerrar y volver a abrir la aplicación.
+- Verificación de la conservación de puntos y rachas.
+- Pruebas funcionales en modo claro y oscuro.
+
+### Alcances y limitaciones
+
+El registro de amigos funciona mediante almacenamiento local. La aplicación todavía no cuenta con un servidor que permita conectar cuentas de usuarios reales o consultar las rachas de otros usuarios.
+
+### Justificación del versionado
+
+Se incrementó la versión PATCH de 1.5.1 a 1.5.2 debido a la corrección de funcionalidades existentes que no respondían correctamente a las interacciones del usuario. Estos cambios permiten que los botones cumplan con su propósito original, sin introducir modificaciones incompatibles con la versión anterior.
+
+### Build
+
+- Versión: 1.5.2
+- VersionCode: Pendiente de confirmación.
+- Plataforma: Android.
+- Formato: AAB.
+- Perfil: Production.
+- Enlace: Pendiente de compilación.
+
+
 ## [1.5.1] — PATCH
 
 ### Correcciones y mejoras
