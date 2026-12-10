@@ -2,6 +2,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import NotificationBridge from '@/components/NotificationBridge';
 import { ProfileProvider } from '@/context/ProfileContext';
 import { RecyclingProvider } from '@/context/RecyclingContext';
 import { ShoppingProvider } from '@/context/ShoppingContext';
@@ -15,6 +16,7 @@ export default function RootLayout() {
       <ShoppingProvider>
         <ProfileProvider>
           <StatusBar style={isDark ? 'light' : 'dark'} />
+          <NotificationBridge />
 
           <Stack
             screenOptions={{
