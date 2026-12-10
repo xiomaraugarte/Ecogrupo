@@ -67,11 +67,19 @@ Esta actualización permite completar el disparador externo del ciclo de hábito
 ### Build
 
 - Versión: 1.6.0.
-- VersionCode: Pendiente de confirmación.
+- VersionCode: 14.
 - Plataforma: Android.
+- Expo SDK: 57.0.0.
 - Formato: AAB.
 - Perfil: Production.
-- Estado: Pendiente de compilación.
+- Distribución: Store.
+- Estado: Compilación exitosa.
+- Fecha de compilación: 9 de diciembre de 2026.
+- Commit: `4539eaea67e287e90f54f7b9a213b6593bb1a9d9`.
+- ID del build: `cd4eeade-fb8a-4822-8023-0e5fd81c571b`.
+- Fingerprint: `b19e3fbc23e903bf50eb6aeece3497102c048ad2`.
+- [Detalles del build en Expo](https://expo.dev/accounts/estefania2005/projects/Ecogrupo/builds/cd4eeade-fb8a-4822-8023-0e5fd81c571b).
+- [Descargar AAB](https://expo.dev/artifacts/eas/Xlc634kGg2K6RWy0GJN28HftEBEBYOHK72IewPah694.aab).
 
 ## [1.5.4] - 2026-12-09
 
