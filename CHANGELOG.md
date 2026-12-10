@@ -3,6 +3,76 @@
 Registro de las actualizaciones y mejoras realizadas
 en la aplicación Ecogrupo.
 
+## [1.6.0] - 2026-12-09
+
+### Tipo de mantenimiento
+
+Perfectivo.
+
+### Nuevas funcionalidades
+
+- Incorporación de notificaciones locales de reciclaje.
+- Implementación de recordatorios semanales basados en el ciclo de hábito planteado en el dossier de investigación.
+- Configuración voluntaria de las preferencias de notificaciones desde Perfil.
+- Programación de recordatorios los sábados a las 10:00.
+- Cancelación de recordatorios correspondientes a semanas completadas.
+- Confirmaciones de reciclaje con los EcoPuntos obtenidos.
+- Navegación directa hacia el mapa mediante los recordatorios.
+- Incorporación de un botón para probar los recordatorios.
+- Almacenamiento local de las preferencias del usuario.
+- Configuración de permisos y canales de notificaciones de Android.
+
+### Justificación ética
+
+Las notificaciones buscan fomentar el hábito del reciclaje y no generar dependencia de la aplicación. Esta funcionalidad responde a uno de los principales problemas identificados durante la investigación de usuarios: la dificultad de incorporar el reciclaje dentro de la rutina debido al tiempo, la distancia y el transporte.
+
+Los recordatorios utilizan mensajes informativos y motivadores que facilitan el acceso a los puntos de acopio mediante el mapa, evitando generar culpa, ansiedad, falsa urgencia o presión sobre el usuario.
+
+Las notificaciones se encuentran desactivadas inicialmente y pueden activarse o desactivarse de manera voluntaria. Se establece un máximo de un recordatorio automático por semana, con un horizonte de programación de cuatro semanas, que se renueva cuando el usuario vuelve a utilizar la aplicación.
+
+### Pruebas realizadas
+
+- Verificación de TypeScript mediante `npx tsc --noEmit`, sin errores.
+- Verificación mediante `git diff --check`, sin errores.
+- Comprobación del límite de 250 líneas por archivo intervenido.
+- Verificación de la interfaz de configuración de notificaciones.
+- Validación funcional mediante una APK independiente instalada en Android.
+- Activación y desactivación de notificaciones.
+- Solicitud de permisos del sistema.
+- Recepción de notificaciones con la aplicación en segundo plano.
+- Navegación hacia el mapa al seleccionar un recordatorio.
+- Confirmación de reciclaje utilizando los puntos obtenidos.
+- Persistencia de las preferencias de notificaciones.
+
+### Incidencias durante el desarrollo
+
+Durante las pruebas iniciales se identificó un error nativo relacionado con la creación de canales de notificaciones en Expo Go.
+
+También se presentaron dificultades durante la compilación local mediante Gradle, posiblemente relacionadas con los archivos auxiliares generados por macOS en el sistema de archivos ExFAT.
+
+Para validar la funcionalidad se generó una APK independiente mediante Expo EAS Build, con la cual se realizaron satisfactoriamente las pruebas funcionales en Android.
+
+### Alcances y limitaciones
+
+Las notificaciones son locales y no requieren un servidor externo ni Firebase.
+
+La entrega de las notificaciones depende de los permisos y las restricciones del sistema operativo. La recepción del recordatorio automático en su horario semanal real queda pendiente de validación prolongada.
+
+### Justificación del versionado
+
+Se incrementó la versión MINOR de 1.5.4 a 1.6.0 debido a la incorporación de una nueva funcionalidad compatible con las versiones anteriores.
+
+Esta actualización permite completar el disparador externo del ciclo de hábito planteado desde la etapa de investigación y diseño de interacción.
+
+### Build
+
+- Versión: 1.6.0.
+- VersionCode: Pendiente de confirmación.
+- Plataforma: Android.
+- Formato: AAB.
+- Perfil: Production.
+- Estado: Pendiente de compilación.
+
 ## [1.5.4] - 2026-12-09
 
 ### Tipo de mantenimiento
