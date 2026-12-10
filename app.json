@@ -36,7 +36,8 @@
       ],
       "expo-font",
       "@maplibre/maplibre-react-native",
-      "expo-image"
+      "expo-image",
+      ["expo-notifications", { "color": "#155941" }]
     ],
     "experiments": {
       "typedRoutes": true,

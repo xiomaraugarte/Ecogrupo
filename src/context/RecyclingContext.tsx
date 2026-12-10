@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { AppState } from "react-native";
+import { afterRecycling } from "@/services/notifications";
 
 import {
   INITIAL_USER,
@@ -155,6 +156,8 @@ export function RecyclingProvider({ children }: { children: ReactNode }) {
       setToday(date);
 
       const nextStats = calculateStreak(getUserEntries(nextEntries), date);
+      void afterRecycling(code.points, !previousStats.recycledThisWeek)
+        .catch(error => console.warn("Notification error:", error));
 
       return {
         points: code.points,

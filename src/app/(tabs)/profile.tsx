@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ScrollView, StyleSheet, View } from "react-native";
 
+import ProfileNotifications from "@/components/ProfileNotifications";
 import ProfileActions from "@/components/ProfileActions";
 import ProfileHeader from "@/components/ProfileHeader";
 import ProfileRanking from "@/components/ProfileRanking";
@@ -72,6 +73,7 @@ export default function Profile() {
           </View>
 
           <ProfileWishlist />
+          <ProfileNotifications />
         </ScrollView>
       </View>
     </>
